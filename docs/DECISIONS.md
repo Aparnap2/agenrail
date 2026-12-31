@@ -1,0 +1,73 @@
+# Architecture decisions
+
+This file records decisions already established by the product specification. Implementation-specific compatibility findings are in `docs/architecture-decisions/0001..0005` with exact dependency versions, test evidence, and dates.
+
+## D-001 — Agenrail is a control plane, not a workflow builder
+
+**Decision:** Agenrail governs client identity, data, credentials, tool permissions, approvals, budgets, and operations. It does not provide a visual workflow canvas or replace agent runtimes.
+
+**Reason:** A narrow boundary is easier to secure and maintain as a solo-developer project.
+
+## D-002 — PocketBase is imported as a Go library
+
+**Decision:** Use PocketBase's application lifecycle, auth, collections, migrations, hooks, routes, realtime, and scheduling where appropriate. Do not fork PocketBase.
+
+**Reason:** Reduce custom backend surface while preserving Go-level extension points.
+
+## D-003 — ADK Go v2 is the primary native runtime
+
+**Decision:** Use Google ADK Go v2 for native in-process agents behind an `AgentRuntime` interface. Keep an external REST integration path.
+
+**Reason:** Reuse a Go-native agent runtime without making all client agents depend on ADK.
+
+## D-004 — One shared tool execution service
+
+**Decision:** Native ADK tools and external agent requests must call the same `ToolExecutionService` and policy engine.
+
+**Reason:** Avoid policy drift and alternate execution paths.
+
+## D-005 — ADK Web is development-only
+
+**Decision:** The production owner dashboard is Agenrail's Svelte application. ADK Web is launched only in a localhost-bound development mode.
+
+**Reason:** ADK Web is a debugging interface, not the production multi-client operations console.
+
+## D-006 — PocketBase's default SQLite driver is the reliability baseline
+
+**Decision:** Keep the default pure-Go driver unless the full ncruces/sqlite-vec compatibility matrix passes (ADR-0002). A separate local `vectors.db` behind `VectorStore` is the fallback.
+
+**Reason:** Preserve reliable PocketBase migrations, WAL behavior, backups, and portability rather than forcing a single-file design prematurely.
+
+## D-007 — Approvals are durable Agenrail records
+
+**Decision:** Pending approvals, exact payload snapshots, expiry, approver identity, and execution state live in Agenrail persistence. ADK confirmation APIs are not the source of truth. The execution state machine includes `requested`, `waiting_approval`, `approved`, `executing`, `succeeded`, `failed`, `uncertain` (with reconciliation), `rejected`, `expired`, `allowed`, and `denied`. Canonical deterministic payload digest, durable idempotency key, atomic claim, revalidation before provider calls, and no open DB write transaction during provider calls are required (ADR-0004).
+
+**Reason:** Approval must survive process restarts, prevent duplicate side effects where possible, and work for external agents.
+
+## D-008 — Client tenant identity is server-derived
+
+**Decision:** Resolve tenant context from validated tokens or owner-authorized context. Ignore client IDs from agent-controlled payloads for authorization.
+
+**Reason:** Prevent cross-client access through forged tenant identifiers.
+
+## D-009 — Naming and repository boundaries
+
+**Decision:** Product repository is `Aparnap2/agenrail`; PocketBase fork is `Aparnap2/pocketbase`. Product-owned identifiers/docs use **Agenrail** (`AGENRAIL_*`, `agenrail_settings`, `agenrail_owners`, CLI `agenrail serve|version|doctor|dev-agent`). No product code in the PocketBase fork (ADR-0005).
+
+**Reason:** Avoid mixing the vendored engine with the product and keep configuration unambiguous.
+
+## Resolved Phase 0 decisions (reviewed 2026-12-31)
+
+- **Dependencies/toolchain (ADR-0001, accepted with conditions):** Go `>= 1.27.3` with baseline/CI/release `1.27.5` (`go 1.27.3` + `toolchain go1.27.5`), PocketBase `v0.40.6`, ADK Go `v2.11.0`, and — only for the Gate 2 vector experiment/path — ncruces `v0.19.0` exact + sqlite-vec bindings `v0.1.7-alpha.2`; ADK sessions via `glebarez/sqlite v1.11.0` + `gorm.io/gorm v1.31.2`. CI asserts resolved ncruces version when sqlite-vec is in the graph; exact `go.sum` committed; compatibility test required before any upgrades.
+- **SQLite/vector driver (ADR-0002, experimental only):** Default PocketBase driver remains production baseline. Same-DB ncruces requires the full Gate 2 connection-pool/PRAGMA/realtime/auth/restore/crash/URI/Windows/rollback matrix; failure selects separate `vectors.db` behind `VectorStore`.
+- **ADK sessions (ADR-0003, accepted with conditions):** `session/database` over a separate `adk_sessions.db` via a factory/interface; `agent_runs`/`tool_steps` remain operational source of truth; recovery contract and retention/cleanup tests required in Gate 2. Persistence across reopen is not run recovery.
+- **Approvals (ADR-0004, accepted with conditions):** Agenrail DB is authoritative; full execution state machine incl. `uncertain`; canonical digest; idempotency key; atomic claim; revalidation; POC 3 required before Gateway.
+- **CLI/config naming and repo split (ADR-0005, executed):** Repo split completed; naming standardized; no `AGENCY_*` aliases in Gate 1.
+- **Revised gates:** Gate 1 bootstrap (authorized), Gate 2 architecture-critical integration (mandatory before gateway), Gate 3 security-sensitive product implementation (after Gate 2). See `architecture-validation.md` §7 and `implementation-plan.md` §3.
+
+## Still open
+
+- **ADR-0002 production driver selection:** pending Gate 2 matrix; fallback is default driver + separate `vectors.db`.
+- **Embedding provider abstraction / offline behavior:** design during Gate 2/Gate 3 planning.
+- **ADK Web local-only launcher:** not yet verified; needed before Slice 5 completion.
+- **Same-DB vs separate-DB benchmark:** recorded in Gate 2 evidence to support the complexity trade-off.

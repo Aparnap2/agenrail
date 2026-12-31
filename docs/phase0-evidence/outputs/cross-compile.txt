@@ -1,0 +1,37 @@
+Go version: go version go1.27.5 linux/amd64
+All builds use CGO_ENABLED=0. Compilation only; non-native runtime not executed.
+
+## pb-spike
+linux/amd64: PASS (35731327 bytes)
+linux/arm64: PASS (33966387 bytes)
+darwin/amd64: PASS (36085664 bytes)
+darwin/arm64: PASS (34617074 bytes)
+windows/amd64: PASS (35917824 bytes)
+
+## adk-spike
+linux/amd64: PASS (31724694 bytes)
+linux/arm64: PASS (29858461 bytes)
+darwin/amd64: PASS (32588928 bytes)
+darwin/arm64: PASS (30914914 bytes)
+windows/amd64: PASS (32256000 bytes)
+
+## vec-spike
+linux/amd64: PASS (10845725 bytes)
+linux/arm64: PASS (10358641 bytes)
+darwin/amd64: PASS (10904448 bytes)
+darwin/arm64: PASS (10456450 bytes)
+windows/amd64: PASS (11044352 bytes)
+
+## pb-ncruces
+linux/amd64: PASS (41220735 bytes)
+linux/arm64: PASS (39280748 bytes)
+darwin/amd64: PASS (41658480 bytes)
+darwin/arm64: PASS (40035058 bytes)
+windows/amd64: PASS (41425408 bytes)
+
+## combined
+linux/amd64: PASS (46754007 bytes)
+linux/arm64: PASS (44557334 bytes)
+darwin/amd64: PASS (47470624 bytes)
+darwin/arm64: PASS (45626546 bytes)
+windows/amd64: PASS (46996480 bytes)

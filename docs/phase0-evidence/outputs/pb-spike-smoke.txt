@@ -1,0 +1,9 @@
+$ cd spikes/pb-spike && go build -o /tmp/pb-spike .
+$ /tmp/pb-spike serve --http=127.0.0.1:18110 --dir=/tmp/pb-data &
+GET /health -> 200 body=ok
+POST /p0/items -> 201 body={"id":"spike-1"}
+GET /p0/items/spike-1 -> 200 body={"id":"spike-1","note":"survives-restart"}
+WAL files: auxiliary.db auxiliary.db-shm auxiliary.db-wal data.db data.db-shm data.db-wal 
+$ /tmp/pb-spike serve --http=127.0.0.1:18110 --dir=/tmp/pb-data &  # restart
+GET /p0/items/spike-1 after restart -> 200 body={"id":"spike-1","note":"survives-restart"}
+[exit code: 0]

@@ -1,0 +1,11 @@
+Captured: 2026-12-31T06:28:07Z
+Host: Linux 7.0.0-44-generic x86_64 GNU/Linux
+Go binary: /home/aparna/.local/bin/go
+Go version: go version go1.27.5 linux/amd64
+GOROOT: /home/aparna/.local/go1.27.5
+GOTOOLCHAIN: auto
+GOOS/GOARCH: linux/amd64
+CGO_ENABLED: 1
+Node: v22.20.0
+pnpm: 12.11.2
+Git: git version 2.43.0

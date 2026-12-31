@@ -1,0 +1,18 @@
+$ cd spikes/pb-ncruces && go build -o /tmp/pb-ncruces .
+$ /tmp/pb-ncruces serve --http=127.0.0.1:18111 --dir=/tmp/pb-data &
+GET /health -> 200 body=ok
+GET /pragmas -> {"foreign_keys":1,"journal_mode":"wal"}
+GET /vec -> vec=v0.1.7-alpha.2
+POST /p0/items -> 201 body={"id":"nc-1"}
+GET /p0/items/nc-1 -> 200 body={"id":"nc-1","note":"ncruces"}
+WAL files: auxiliary.db auxiliary.db-shm auxiliary.db-wal data.db data.db-shm data.db-wal 
+Concurrent 60 POSTs statuses:      60 201 
+Concurrent 60 GETs statuses:      60 200 
+POST /backup -> 200
+Backup archive entries: data.db,auxiliary.db
+$ /tmp/pb-ncruces serve --http=127.0.0.1:18111 --dir=/tmp/pb-data &  # restart
+GET /p0/items/nc-1 after restart -> 200 body={"id":"nc-1","note":"ncruces"}
+GET /vec after restart -> vec=v0.1.7-alpha.2
+Server error/panic lines: /tmp/tmp.xcnxzeJav1/server1.log:0
+/tmp/tmp.xcnxzeJav1/server2.log:0
+[exit code: 0]

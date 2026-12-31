@@ -1,0 +1,7 @@
+$ cd spikes/adk-spike && go run .
+event author=p0_agent id="3cce8fc6-fac5-4b63-a68b-0211a1eebea9" parts=1
+event author=p0_agent id="19e4a61f-8765-472c-a711-a94059ff74e0" parts=1
+event author=p0_agent id="0159b217-bbce-454b-8f95-1c39210d9dc3" parts=1
+events=3 functionCalls=1 functionResponses=1 toolCalls=1
+persisted_reopen_events=4 session_id=sess-1
+[exit code: 0]

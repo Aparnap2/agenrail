@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace YOUR_DOMAIN and remove URLs that are not published. -->
+  <url><loc>https://YOUR_DOMAIN/</loc></url>
+  <url><loc>https://YOUR_DOMAIN/docs/overview</loc></url>
+  <url><loc>https://YOUR_DOMAIN/docs/getting-started</loc></url>
+  <url><loc>https://YOUR_DOMAIN/docs/architecture</loc></url>
+  <url><loc>https://YOUR_DOMAIN/docs/security</loc></url>
+  <url><loc>https://YOUR_DOMAIN/docs/integrations</loc></url>
+  <url><loc>https://YOUR_DOMAIN/docs/operations</loc></url>
+</urlset>

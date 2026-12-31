@@ -1,0 +1,25 @@
+Captured: 2026-12-31T06:34:35Z
+Go: go version go1.27.5 linux/amd64
+Spike: sqlite-vec-go-bindings v0.1.7-alpha.2 + ncruces/go-sqlite3 <version>
+Command per version: cp spike; go mod edit -require=github.com/ncruces/go-sqlite3@V; go mod tidy; go run .
+
+## ncruces/go-sqlite3 v0.17.1
+$ go mod edit -require=github.com/ncruces/go-sqlite3@v0.17.1 && go mod tidy && go run .
+  2026/12/31 12:04:37 create vec0: import func[env.go_busy_timeout]: signature mismatch: i32i32_i32 != i32i32i32_i32
+  exit status 1
+[exit code: 1]
+
+## ncruces/go-sqlite3 v0.19.0
+$ go mod edit -require=github.com/ncruces/go-sqlite3@v0.19.0 && go mod tidy && go run .
+  vec_match rowid=1 distance=0
+  vec_version=v0.1.7-alpha.2
+[exit code: 0]
+
+## ncruces/go-sqlite3 v0.25.0
+$ go mod edit -require=github.com/ncruces/go-sqlite3@v0.25.0 && go mod tidy && go run .
+  2026/12/31 12:04:42 create vec0: "go_final" is not exported in module "env"
+  exit status 1
+[exit code: 1]
+
+## ncruces/go-sqlite3 v0.33.0
+$ go mod edit -require=github.com/ncruces/go-sqlite3@v0.33.0 && go mod tidy && go run .

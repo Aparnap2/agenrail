@@ -1,0 +1,32 @@
+# Agenrail
+
+> Agenrail is a self-hosted, open-source control plane for operating AI agents across client deployments for solo AI agencies.
+
+## Product boundary
+
+Agenrail manages client isolation, agent identity, encrypted credentials, governed tool execution, human approvals, client-scoped knowledge, execution records, budgets, and operational triage. It does not replace agent workflow frameworks or build visual workflows.
+
+## Documentation
+
+- Product overview: /docs/overview
+- Getting started: /docs/getting-started
+- Architecture: /docs/architecture
+- Security model: /docs/security
+- Agent integrations: /docs/integrations
+- Operations: /docs/operations
+
+## Architecture
+
+- Go application importing PocketBase as a library.
+- Google ADK Go v2 as the primary native agent runtime.
+- One shared tool execution service for native ADK tools and external agents.
+- Svelte + TypeScript production UI embedded in the Go binary.
+- SQLite persistence and a vector-store adapter.
+
+## Security boundary
+
+Only actions routed through the Agenrail Gateway are governed. Agents holding raw client credentials or unrestricted direct API access can bypass Agenrail's policy checks.
+
+## Project status
+
+Consult the repository's current release status and changelog. Specification documents and roadmap items must not be treated as shipped features.

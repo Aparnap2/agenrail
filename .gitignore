@@ -1,0 +1,26 @@
+# Go
+/bin/
+/dist/
+*.test
+*.out
+coverage.out
+
+# Frontend
+node_modules/
+web/dist/
+
+# Local application data and secrets
+pb_data/
+agenrail_data/
+.master.key
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,4 @@
+$ cd spikes/vec-spike && go run .
+vec_match rowid=1 distance=0
+vec_version=v0.1.7-alpha.2
+[exit code: 0]
