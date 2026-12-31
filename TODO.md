@@ -62,7 +62,7 @@ _Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_
 
 ## 1. Phase 0 — Architecture and compatibility validation (docs only, wait for review)
 
-> **Status (2026-12-31): validation executed; evidence-level review completed and amendments folded into `docs/architecture-validation.md`, `docs/implementation-plan.md`, `docs/architecture-decisions/0001..0004`; repo split/Go 1.27.5 upgrade executed. Gate 1 bootstrap authorized; Gate 2 remains pending. No product code written yet.**
+> **Status (2026-12-31): validation executed; evidence-level review completed; repo split/Go 1.27.5 upgrade executed; Gate 1 bootstrap complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`. Gate 2 execution plan prepared at `docs/gate2-execution-plan.md` (plan only); Gate 2 implementation has not started.**
 
 - [x] **1.1** Inspect the initialized repo tree; record baseline.
 - [x] **1.2** Propose Go module path/name and dependency structure (PocketBase imported as library, no second backend framework).
@@ -104,9 +104,9 @@ Review checklist:
 - [x] Preserve reproducible Phase 0 evidence under `docs/phase0-evidence/` (sources, go.mod/go.sum, commands, outputs, environment, README).
 - [x] Upgrade Go to `1.27.5`; CI/release baseline recorded.
 - [x] Add explicit findings: cross-compile is not runtime portability; ncruces per-connection initialization must be tested; ADK persistence is not run recovery.
-- [x] Gate split: Gate 1 bootstrap (authorized), Gate 2 architecture-critical integration (before gateway), Gate 3 security-sensitive product (after Gate 2).
+- [x] Gate split: Gate 1 bootstrap (complete, merged, tagged `v0.1.0-gate1`), Gate 2 architecture-critical integration (before gateway; plan only, not started), Gate 3 security-sensitive product (after Gate 2).
 - [x] Approval contract: full state machine incl. `uncertain`, canonical deterministic digest, idempotency, atomic claim, revalidation, no open DB write tx during provider calls.
-- [x] Gate 1 implementation + CI (implemented; stop for review before Gate 2).
+- [x] Gate 1 implementation + CI (merged as PR #1 `c975e9f`; tagged `v0.1.0-gate1`; Gate 2 execution plan prepared at `docs/gate2-execution-plan.md`).
 
 ## 2. Proofs of concept (must pass before building the vault/product)
 
@@ -137,7 +137,7 @@ Review checklist:
 
 Suggested branch naming: `feat/<phase-slug>` from `main`. Gates per phase: `gofmt -l`, `go vet ./...`, `go test ./...`, `go test -race ./...`.
 
-### Gate 1 — Application bootstrap, PocketBase, migrations (implemented; awaiting review)
+### Gate 1 — Application bootstrap, PocketBase, migrations (complete, `v0.1.0-gate1`)
 
 - [x] Go module `github.com/Aparnap2/agenrail` (`go 1.27.3`, `toolchain go1.27.5`, PocketBase `v0.40.6` only; commit `go.mod`/`go.sum`).
 - [x] `cmd/agenrail` with `serve` and `version`; canonical env `AGENRAIL_DATA_DIR`, `AGENRAIL_LISTEN_ADDR`, `AGENRAIL_LOG_LEVEL`; graceful shutdown.
@@ -148,7 +148,9 @@ Suggested branch naming: `feat/<phase-slug>` from `main`. Gates per phase: `gofm
 - [x] CI pinned Go 1.27.5: gofmt check, vet, tests, `-race`, CGO-free cross-builds, frontend placeholder check/build; dependency guard script ready for Gate 2.
 - **Done when:** local gates + CI-equivalent all green, single binary starts on clean data dir, health/version respond, restarts preserve data, and no PocketBase default admin/installer surface is exposed. **Stop and report Gate 1; do not start Gate 2.**
 
-### Gate 2 — Architecture-critical integration (required before gateway)
+### Gate 2 — Architecture-critical integration (required before gateway; plan only)
+
+_Execution plan: [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md). Gate 2 implementation has not started._
 
 - [ ] Full ncruces/sqlite-vec connection-pool matrix (ADR-0002) with reproducible evidence; final production driver decision recorded.
 - [ ] ADK session `adk_sessions.db` factory/interface + recovery contract + retention/cleanup tests (ADR-0003).

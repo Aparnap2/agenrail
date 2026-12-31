@@ -1,5 +1,7 @@
 # Architecture
 
+> **Status:** This describes the target architecture. Gate 1 implements only the PocketBase application shell, minimal product routes (`/health`, `/api/agenrail/v1/version`), embedded Svelte placeholder, and initial migration. Gate 2 proofs are planned in [gate2-execution-plan.md](gate2-execution-plan.md); Gate 3 features are blocked until those proofs pass.
+
 ## Architectural boundary
 
 Agenrail is the control plane. Agent frameworks remain responsible for agent reasoning and workflow design. Agenrail owns client identity, secrets, tool authorization, approvals, budget enforcement, operational records, and client-scoped knowledge access.

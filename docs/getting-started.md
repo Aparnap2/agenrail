@@ -1,6 +1,6 @@
 # Getting started
 
-> **Status:** Gate 1 application bootstrap is implemented. Gates 2 and 3 (architecture-critical integration and security-sensitive product features) are not started. The current binary exposes only `/health`, `/api/agenrail/v1/version`, and an embedded placeholder UI. Do not store real client credentials in this build.
+> **Status:** Gate 1 application bootstrap is complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`. Gate 2 architecture-critical integration has an execution plan only ([Gate 2 execution plan](gate2-execution-plan.md)) and has not started; Gate 3 security-sensitive product features remain blocked by Gate 2. The current binary exposes only `/health`, `/api/agenrail/v1/version`, and an embedded placeholder UI. Do not store real client credentials in this build.
 
 ## Prerequisites
 

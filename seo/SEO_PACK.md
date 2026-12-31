@@ -29,7 +29,7 @@ For solo AI agencies operating agents for multiple clients, Agenrail is a self-h
 
 **Open Graph description:** One self-hosted control plane for client-isolated secrets, knowledge, tool permissions, approvals, and agent operations.
 
-**Open Graph image:** `/brand/social-card.svg` (or convert to a 1200×630 PNG for platforms that do not accept SVG previews).
+**Open Graph image:** `/brand/social-card.png` (existing 1200×630 raster; `brand/social-card.svg` is the source).
 
 **Twitter/X card:** `summary_large_image`
 
@@ -101,7 +101,7 @@ Any action that must be governed must go through the Agenrail Gateway. Agents th
 The product is designed for self-hosted deployment. A vendor-operated hosted service is outside the initial scope.
 
 **Is it production ready?**  
-Not until a tagged release, security testing, backup/restore verification, and operational documentation are published. The current repository materials are a pre-release specification and implementation scaffold.
+Not until a tagged release, security testing, backup/restore verification, and operational documentation are published. The current repository is at the Gate 1 application-bootstrap baseline (`v0.1.0-gate1`); Gate 2 architecture proofs and Gate 3 product work are not implemented.
 
 ## GitHub listing
 

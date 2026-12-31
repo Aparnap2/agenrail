@@ -1,6 +1,16 @@
 # Agenrail documentation
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../brand/agenrail-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="../brand/agenrail-logo.svg">
+    <img src="../brand/agenrail-logo.svg" alt="Agenrail logo" width="310" />
+  </picture>
+</p>
+
 Agenrail is a self-hosted control plane for operating AI agents across client deployments.
+
+> **Current baseline:** Gate 1 application bootstrap is complete and tagged `v0.1.0-gate1`. Gate 2 architecture proof has an execution plan only and has not started.
 
 ## Start here
 

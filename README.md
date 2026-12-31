@@ -6,12 +6,16 @@ Agenrail is a self-hosted, open-source operations and security control plane for
 
 **One binary. One operator. Every client kept on its own rail.**
 
-> **Project status: Gate 1 application bootstrap is implemented. Gate 2 architecture-critical integration and Gate 3 security-sensitive product implementation have not started.**
+> **Project status: Gate 1 application bootstrap is complete and merged as `v0.1.0-gate1`. Gate 2 architecture-critical integration has a plan only and has not started; Gate 3 security-sensitive product implementation remains blocked by Gate 2.**
 >
 > This build contains the embedded PocketBase runtime, config parsing, health/version endpoints, one initial migration, and an embedded Svelte placeholder. It does **not** contain a secret vault, connectors, gateway, approvals, spend ledger, ADK runtime, or real agent execution. Do not store real client credentials or deploy this build as a production control plane yet.
 
 <p align="center">
-  <img src="brand/agenrail-logo.svg" alt="Agenrail logo" width="310" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/agenrail-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="brand/agenrail-logo.svg">
+    <img src="brand/agenrail-logo.svg" alt="Agenrail logo" width="310" />
+  </picture>
 </p>
 
 ## Why Agenrail
@@ -71,7 +75,7 @@ Everything else in the product vision below is planned for Gate 2/Gate 3 and is 
 - Gate 3: secret vault/envelope encryption, client and tenant model, tokens/intake, connectors, gateway/policy engine, approval engine, spend ledger, ADK runtime adapter, RAG/vector store, production UI, backups/export/purge, release packaging.
 - CLI commands `agenrail doctor` and local-only `agenrail dev-agent`.
 
-See [TODO.md](TODO.md) and [docs/implementation-plan.md](docs/implementation-plan.md) for the gate criteria that must pass before the next slices start.
+See [TODO.md](TODO.md), [docs/implementation-plan.md](docs/implementation-plan.md), and the [Gate 2 execution plan](docs/gate2-execution-plan.md) for the gate criteria and isolated proof tasks that must pass before the next slices start.
 
 ## Quick start (Gate 1)
 
@@ -265,6 +269,7 @@ Current Gate 1 test coverage includes configuration defaults/validation, health/
 - [Architecture decisions (ADRs)](docs/architecture-decisions/README.md)
 - [Architecture validation and Gate 2 matrix](docs/architecture-validation.md)
 - [Implementation plan and gates](docs/implementation-plan.md)
+- [Gate 2 execution plan](docs/gate2-execution-plan.md)
 - [Phase 0 spike evidence](docs/phase0-evidence/README.md)
 - [Security model](docs/security-model.md)
 - [Configuration](docs/configuration.md)

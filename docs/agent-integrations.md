@@ -1,5 +1,7 @@
 # Agent integrations
 
+> **Current status:** Planned target contract; not implemented in Gate 1. Gate 2 proves ADK session recovery and the POC 3 unified execution/approval path with a prototype only; production gateway/REST endpoints remain blocked until Gate 2 passes and Gate 3 begins. See [gate2-execution-plan.md](gate2-execution-plan.md).
+
 Agenrail has two first-class integration paths: native Google ADK Go agents and external agents using the versioned REST gateway. Both paths share one authorization and execution service.
 
 ## Native Google ADK Go runtime

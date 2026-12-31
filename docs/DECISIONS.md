@@ -73,7 +73,7 @@ This file records decisions already established by the product specification. Im
 - **Migration:** `1767225600_create_agenrail_meta.go` creates `agenrail_meta` via PocketBase app migrations; tests prove clean apply, no rerun on restart, rollback, and reapply.
 - **Embedded UI:** Svelte 5 + Vite 8 placeholder; committed `web/dist` embedded with `//go:embed all:dist`; clean-checkout Go build requires no Node. Frontend `svelte-check` + build + committed-diff check run in CI.
 - **Evidence:** Local Go 1.27.5 gates pass (format, vet, unit, race, verify, dependency guard, five CGO-free cross-builds); binary smoke confirmed health/version/SPA, 404 for admin/installer/default API, `data.db`/`auxiliary.db` creation, restart persistence, and exit code 0 on SIGTERM.
-- **Stop point:** Gate 1 complete; Gate 2 not started.
+- **Closure:** Gate 1 merged as PR #1 (`c975e9f`) and tagged `v0.1.0-gate1`; Gate 2 execution plan prepared at [gate2-execution-plan.md](gate2-execution-plan.md). Gate 2 implementation is not started.
 
 ## Still open
 

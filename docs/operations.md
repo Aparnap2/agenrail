@@ -1,5 +1,7 @@
 # Operations guide
 
+> **Current status:** Gate 1 provides `agenrail serve`, `/health` liveness JSON, `/api/agenrail/v1/version`, an embedded placeholder UI, and data under `AGENRAIL_DATA_DIR` (`data.db`, `auxiliary.db`). Backup/restore, key management, and production checks below are planned for later gates; do not deploy with real client credentials yet.
+
 ## Deployment model
 
 Agenrail is intended to run as one self-hosted Go executable or one Docker container. The production Svelte assets are embedded in the binary. The application data directory contains SQLite databases, local client files, backups (if configured there), and the generated master key when an external key is not supplied.
@@ -8,7 +10,7 @@ For production, keep backups and the KEK outside the live data directory and res
 
 ## Startup checks
 
-The application serves `/health` for liveness and a version endpoint for build metadata. The application should verify:
+The application serves `/health` for liveness and `/api/agenrail/v1/version` for build metadata. In later gates the application should verify:
 
 - Data directory availability and permissions.
 - Database open and migration status.
