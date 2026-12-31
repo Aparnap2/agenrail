@@ -78,6 +78,8 @@ Original scope list:
 
 ### Gate 2 — Architecture-critical integration (required before gateway)
 
+_Execution plan only: see [Gate 2 execution plan](gate2-execution-plan.md) for isolated test tasks, missing-test inventory, evidence requirements, and exit criteria. Gate 2 implementation has not started._
+
 Required before any gateway/security-sensitive product implementation:
 
 - **ncruces connection-pool matrix** in ADR-0002 (`every connection vec_version()`, cross-connection vector table use, concurrent inserts/KNN, pool churn, per-connection pragmas, restart, backup/restore, migration rollback, realtime/auth, crash recovery, URI/Windows paths, cross-build, benchmark). Any required failure selects default driver + separate `vectors.db`.

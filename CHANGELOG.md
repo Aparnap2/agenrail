@@ -4,7 +4,12 @@ All notable changes to Agenrail will be documented here.
 
 This project is in pre-release development. No stable release has been published yet.
 
-## Unreleased — Gate 1 application bootstrap
+## Unreleased — Gate 2 planning
+
+- Added `docs/gate2-execution-plan.md` with isolated Gate 2A–2D test tasks, missing-test inventory, decision rules, and exit criteria (planning only; no Gate 2 implementation or dependency additions).
+- Updated docs index, implementation plan, and TODO to reference the Gate 2 plan.
+
+## v0.1.0-gate1 — Gate 1 application bootstrap
 
 - Added Go module `github.com/Aparnap2/agenrail` pinned to Go 1.27.3 (`toolchain go1.27.5`) and PocketBase `v0.40.6`.
 - Added `agenrail serve` and `agenrail version` with validated `AGENRAIL_DATA_DIR`, `AGENRAIL_LISTEN_ADDR`, and `AGENRAIL_LOG_LEVEL` configuration and graceful shutdown.

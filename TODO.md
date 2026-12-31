@@ -1,17 +1,17 @@
 # Agenrail — Execution TODO
 
-_Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_AGENT_PROMPT.md` (use the branded Agenrail versions from the launch kit). This file is the working checklist._
+_Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_AGENT_PROMPT.md` (use the branded Agenrail versions from the launch kit). This file is the working checklist. Gate 2 task breakdown lives in [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md) (plan only; no Gate 2 code started)._
 
-## Current state snapshot (updated 2026-12-31 after Gate 1)
+## Current state snapshot (updated 2026-12-31 after Gate 1 merge and Gate 2 planning)
 
 - `/home/aparna/Desktop/Agenrail` is the **PocketBase fork source tree** (`module github.com/pocketbase/pocketbase`, branch `master`, HEAD `7f2773ec`, changelog top `v0.40.6`); GitHub fork is `Aparnap2/pocketbase` with `origin` and `upstream`. It has **no modifications**.
 - GitHub `Aparnap2/agenrail` is the **non-fork product repository**; `/home/aparna/Desktop/agenrail` is the product workspace initialized from the branded launch kit + Phase 0 docs/evidence. Go is upgraded to `1.27.5`.
-- Product `main` initialized and pushed (`c5d6bba chore: initialize Agenrail product repository`). Gate 1 is implemented on `feat/gate1-bootstrap`.
+- Product `main` initialized and pushed (`c5d6bba chore: initialize Agenrail product repository`). Gate 1 PR #1 merged (`c975e9f feat(bootstrap): implement Gate 1 application skeleton`) and tagged `v0.1.0-gate1`.
 - Launch kit is extracted into product workspace with branded `PRD.md`, `CODING_AGENT_PROMPT.md`, `AGENTS.md`, README/docs/brand/seo; Phase 0 review amendments and evidence package added.
 - Gate 1 code exists: `cmd/agenrail` (`serve`, `version`), `internal/{app,config,httpapi,migrations,version}`, embedded Svelte placeholder in `web/` with committed `web/dist/`, dependency guard `scripts/check-dependencies.sh`, and `.github/workflows/ci.yml`.
 - Local Gate 1 gates pass (Go 1.27.5): `go mod verify`, dependency guard, gofmt, vet, tests, race tests, five CGO-free cross-builds, frontend check/build, and binary smoke test (health/version/embedded UI/404 admin/graceful restart persistence).
 - Tools: Go `1.27.5` at `/home/aparna/.local/bin/go` (`GOROOT=/home/aparna/.local/go1.27.5`), Node `v22.20.0`, pnpm `12.11.2`, Docker `29.10.2`, Git `2.43.0`, GNU Make `4.3`.
-- **Gate 2 is not authorized/started.** Same-DB ncruces decision, ADK recovery, and POC 3 remain pending.
+- **Gate 2 is not authorized/started.** Same-DB ncruces decision, ADK recovery, and POC 3 remain pending. Gate 2 execution plan prepared at `docs/gate2-execution-plan.md` (plan only).
 
 > ✅ **Split executed 2026-12-31:** fork renamed `Aparnap2/pocketbase` with local `origin`/`upstream`; separate non-fork product repo `Aparnap2/agenrail`; product workspace `/home/aparna/Desktop/agenrail`; launch kit + Phase 0 docs/evidence copied and pushed. No product code in the fork.
 
