@@ -34,4 +34,4 @@ The sqlite-vec bindings declare an incompatible ncruces version in their own `go
 
 - `../architecture-validation.md` §2, §3.5, §4
 - `../phase0-evidence/` (source, module files, outputs, environment)
-- CI dependency guard: `scripts/check-deps.sh`
+- CI dependency guard: `scripts/check-dependencies.sh` (`gate1` baseline; `gate2` preserves the exact approved pins)

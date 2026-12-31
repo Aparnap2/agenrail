@@ -11,3 +11,5 @@ Phase 0 records for decisions verified on 2026-12-31 and updated after the evide
 | [0005](0005-repo-split-and-naming.md) | Repository split, module path, and config naming | Accepted and executed |
 
 Evidence: `../architecture-validation.md` and `../phase0-evidence/`.
+
+**Current baseline:** Gate 1 is complete and tagged `v0.1.0-gate1` (`c975e9f`). Gate 2 has an execution plan only ([`../gate2-execution-plan.md`](../gate2-execution-plan.md)); no ADR status changes until Gate 2 proof tasks produce evidence.

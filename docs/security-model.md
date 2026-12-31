@@ -1,5 +1,7 @@
 # Security model
 
+> **Current status:** Gate 1 exposes only `/health`, `/api/agenrail/v1/version`, and the embedded placeholder; PocketBase admin/installer/default API routes are not mounted. Tenant isolation, secret storage, gateway, and approval enforcement below are Gate 2–5 targets and are not implemented yet. Gate 2 adversarial proofs are planned in [gate2-execution-plan.md](gate2-execution-plan.md).
+
 This document states the intended security invariants. It is not a certification or a claim that unimplemented code already enforces them.
 
 ## Threat model

@@ -1,7 +1,7 @@
 # Implementation plan (Phase 0 output, post-review)
 
 _Date: 2026-12-31_  
-_Status: Evidence-level review completed and amendments folded into docs/ADRs. Repository split and Go upgrade executed. **Gate 1 (application bootstrap) implemented on `feat/gate1-bootstrap`; local gates/CI-equivalent pass; awaiting review/merge.** Gate 2 and Gate 3 remain blocked until their proofs pass and Gate 2 is authorized._
+_Status: Evidence-level review completed and amendments folded into docs/ADRs. Repository split and Go upgrade executed. **Gate 1 (application bootstrap) is complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`.** Gate 2 architecture-critical integration has a plan only ([gate2-execution-plan.md](gate2-execution-plan.md)) and has **not started**; Gate 3 remains blocked until Gate 2 proofs pass and Gate 2 is explicitly authorized._
 
 Source of truth for scope and acceptance remains `PRD.md` and `CODING_AGENT_PROMPT.md`. Launch-kit `docs/IMPLEMENTATION_PLAN.md` holds the long-range slice summary; this file records the validated technical plan, the three revised gates, and the current Gate 1 work.
 
@@ -54,7 +54,7 @@ Create packages only when a vertical slice needs them; avoid speculative empty p
 
 ## 3. Revised gates (from the evidence-level review)
 
-### Gate 1 — Application bootstrap (implemented; awaiting review)
+### Gate 1 — Application bootstrap (complete, `v0.1.0-gate1`)
 
 Only after repository split and Go upgrade. Scope (all implemented):
 
@@ -77,6 +77,8 @@ Original scope list:
 **Explicitly not in Gate 1:** ADK runtime/tools, ncruces/sqlite-vec, secret vault, owner bootstrap/encryption, clients, tokens, connectors, gateway, approvals, spend, real agent execution. Do not expand Gate 1 into the platform.
 
 ### Gate 2 — Architecture-critical integration (required before gateway)
+
+_Execution plan only: see [Gate 2 execution plan](gate2-execution-plan.md) for isolated test tasks, missing-test inventory, evidence requirements, and exit criteria. Gate 2 implementation has not started._
 
 Required before any gateway/security-sensitive product implementation:
 
@@ -136,7 +138,7 @@ The remaining long-range slices (from launch-kit `docs/IMPLEMENTATION_PLAN.md` /
 - `gofmt` clean, `go vet ./...` clean, `go test ./...` and `go test -race ./...` pass.
 - `go mod verify` passes; `go.mod`/`go.sum` contain only approved Gate 1 pins.
 - CI workflow runs the above; docs/state updated (`TODO.md`, this plan, Section 13-style learnings in repo docs if maintained).
-- Stop after Gate 1 and await Gate 2 authorization.
+- Gate 1 complete (merged as PR #1, tagged `v0.1.0-gate1`). Gate 2 architecture-critical integration has an execution plan only ([gate2-execution-plan.md](gate2-execution-plan.md)); do not start Gate 2 implementation or Gate 3 work without explicit authorization.
 
 ## 6. Risks / watch items
 
