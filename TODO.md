@@ -1,16 +1,17 @@
 # Agenrail — Execution TODO
 
-_Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_AGENT_PROMPT.md` (use the branded Agenrail versions from the launch kit). This file is the working checklist; do not start Phase 1 until Phase 0 is reviewed._
+_Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_AGENT_PROMPT.md` (use the branded Agenrail versions from the launch kit). This file is the working checklist._
 
-## Current state snapshot (updated 2026-12-31 after split/review)
+## Current state snapshot (updated 2026-12-31 after Gate 1)
 
-- `/home/aparna/Desktop/Agenrail` is the **PocketBase fork source tree** (`module github.com/pocketbase/pocketbase`, branch `master`, HEAD `7f2773ec`, changelog top `v0.40.6`); GitHub fork is `Aparnap2/pocketbase` with `origin` and `upstream`.
+- `/home/aparna/Desktop/Agenrail` is the **PocketBase fork source tree** (`module github.com/pocketbase/pocketbase`, branch `master`, HEAD `7f2773ec`, changelog top `v0.40.6`); GitHub fork is `Aparnap2/pocketbase` with `origin` and `upstream`. It has **no modifications**.
 - GitHub `Aparnap2/agenrail` is the **non-fork product repository**; `/home/aparna/Desktop/agenrail` is the product workspace initialized from the branded launch kit + Phase 0 docs/evidence. Go is upgraded to `1.27.5`.
-- Product workspace has no git history yet in the local snapshot; initialize `main`, commit, push to `Aparnap2/agenrail` (do not touch fork).
-- Original launch files moved out of the fork to `/tmp/opencode/agenrail-phase0/original-launch-kit/`; fork working tree is clean.
+- Product `main` initialized and pushed (`c5d6bba chore: initialize Agenrail product repository`). Gate 1 is implemented on `feat/gate1-bootstrap`.
 - Launch kit is extracted into product workspace with branded `PRD.md`, `CODING_AGENT_PROMPT.md`, `AGENTS.md`, README/docs/brand/seo; Phase 0 review amendments and evidence package added.
+- Gate 1 code exists: `cmd/agenrail` (`serve`, `version`), `internal/{app,config,httpapi,migrations,version}`, embedded Svelte placeholder in `web/` with committed `web/dist/`, dependency guard `scripts/check-dependencies.sh`, and `.github/workflows/ci.yml`.
+- Local Gate 1 gates pass (Go 1.27.5): `go mod verify`, dependency guard, gofmt, vet, tests, race tests, five CGO-free cross-builds, frontend check/build, and binary smoke test (health/version/embedded UI/404 admin/graceful restart persistence).
 - Tools: Go `1.27.5` at `/home/aparna/.local/bin/go` (`GOROOT=/home/aparna/.local/go1.27.5`), Node `v22.20.0`, pnpm `12.11.2`, Docker `29.10.2`, Git `2.43.0`, GNU Make `4.3`.
-- No Agenrail application code exists yet. PocketBase fork has **no modifications**; Gate 1 next.
+- **Gate 2 is not authorized/started.** Same-DB ncruces decision, ADK recovery, and POC 3 remain pending.
 
 > ✅ **Split executed 2026-12-31:** fork renamed `Aparnap2/pocketbase` with local `origin`/`upstream`; separate non-fork product repo `Aparnap2/agenrail`; product workspace `/home/aparna/Desktop/agenrail`; launch kit + Phase 0 docs/evidence copied and pushed. No product code in the fork.
 
@@ -105,16 +106,16 @@ Review checklist:
 - [x] Add explicit findings: cross-compile is not runtime portability; ncruces per-connection initialization must be tested; ADK persistence is not run recovery.
 - [x] Gate split: Gate 1 bootstrap (authorized), Gate 2 architecture-critical integration (before gateway), Gate 3 security-sensitive product (after Gate 2).
 - [x] Approval contract: full state machine incl. `uncertain`, canonical deterministic digest, idempotency, atomic claim, revalidation, no open DB write tx during provider calls.
-- [ ] Gate 1 implementation + CI (next).
+- [x] Gate 1 implementation + CI (implemented; stop for review before Gate 2).
 
 ## 2. Proofs of concept (must pass before building the vault/product)
 
-- [ ] **POC 1 — PocketBase embedded in Go**
-  - [ ] Start PocketBase from a standalone Go app.
-  - [ ] Register a custom API route.
-  - [ ] Register an application migration.
-  - [ ] Persist and retrieve a test record.
-  - [ ] Restart process → data still present.
+- [x] **POC 1 — PocketBase embedded in Go** (proven by Gate 1; remaining auth/hooks/realtime/rollback items tracked under Gate 2)
+  - [x] Start PocketBase from a standalone Go app.
+  - [x] Register a custom API route.
+  - [x] Register an application migration.
+  - [x] Persist and retrieve a test record.
+  - [x] Restart process → data still present.
 - [ ] **POC 2 — ADK Go execution**
   - [ ] Create minimal ADK agent.
   - [ ] Register custom Go tool.
@@ -136,15 +137,15 @@ Review checklist:
 
 Suggested branch naming: `feat/<phase-slug>` from `main`. Gates per phase: `gofmt -l`, `go vet ./...`, `go test ./...`, `go test -race ./...`.
 
-### Gate 1 — Application bootstrap, PocketBase, migrations (authorized)
+### Gate 1 — Application bootstrap, PocketBase, migrations (implemented; awaiting review)
 
-- [ ] Go module `github.com/Aparnap2/agenrail` (`go 1.27.3`, `toolchain go1.27.5`, PocketBase `v0.40.6` only; commit `go.mod`/`go.sum`).
-- [ ] `cmd/agenrail` with `serve` and `version`; canonical env `AGENRAIL_DATA_DIR`, `AGENRAIL_LISTEN_ADDR`, `AGENRAIL_LOG_LEVEL`; graceful shutdown.
-- [ ] PocketBase embedded via `NewWithConfig`; disable/hide superuser admin UI + installer on product server path; no default PocketBase CLI commands exposed.
-- [ ] `/health` + version endpoint; initial versioned app migration; clean data dir + restart persistence tests.
-- [ ] Embedded Svelte placeholder in `web/` with reproducible clean-checkout Go build; no Node at runtime.
-- [ ] Tests: config validation, health/version, clean-dir migration, restart persistence, no `/_/`/installer exposure, migration idempotency.
-- [ ] CI pinned Go 1.27.5: gofmt check, vet, tests, `-race`, CGO-free cross-builds, frontend placeholder check/build; dependency guard script ready for Gate 2.
+- [x] Go module `github.com/Aparnap2/agenrail` (`go 1.27.3`, `toolchain go1.27.5`, PocketBase `v0.40.6` only; commit `go.mod`/`go.sum`).
+- [x] `cmd/agenrail` with `serve` and `version`; canonical env `AGENRAIL_DATA_DIR`, `AGENRAIL_LISTEN_ADDR`, `AGENRAIL_LOG_LEVEL`; graceful shutdown.
+- [x] PocketBase embedded via `NewWithConfig`; disable/hide superuser admin UI + installer on product server path; no default PocketBase CLI commands exposed.
+- [x] `/health` + version endpoint; initial versioned app migration; clean data dir + restart persistence tests.
+- [x] Embedded Svelte placeholder in `web/` with reproducible clean-checkout Go build; no Node at runtime.
+- [x] Tests: config validation, health/version, clean-dir migration, restart persistence, no `/_/`/installer exposure, migration idempotency.
+- [x] CI pinned Go 1.27.5: gofmt check, vet, tests, `-race`, CGO-free cross-builds, frontend placeholder check/build; dependency guard script ready for Gate 2.
 - **Done when:** local gates + CI-equivalent all green, single binary starts on clean data dir, health/version respond, restarts preserve data, and no PocketBase default admin/installer surface is exposed. **Stop and report Gate 1; do not start Gate 2.**
 
 ### Gate 2 — Architecture-critical integration (required before gateway)

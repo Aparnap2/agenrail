@@ -1,7 +1,7 @@
 # Implementation plan (Phase 0 output, post-review)
 
 _Date: 2026-12-31_  
-_Status: Evidence-level review completed and amendments folded into docs/ADRs. Repository split and Go upgrade executed. **Gate 1 (application bootstrap) authorized.** Gate 2 and Gate 3 remain blocked until their proofs pass._
+_Status: Evidence-level review completed and amendments folded into docs/ADRs. Repository split and Go upgrade executed. **Gate 1 (application bootstrap) implemented on `feat/gate1-bootstrap`; local gates/CI-equivalent pass; awaiting review/merge.** Gate 2 and Gate 3 remain blocked until their proofs pass and Gate 2 is authorized._
 
 Source of truth for scope and acceptance remains `PRD.md` and `CODING_AGENT_PROMPT.md`. Launch-kit `docs/IMPLEMENTATION_PLAN.md` holds the long-range slice summary; this file records the validated technical plan, the three revised gates, and the current Gate 1 work.
 
@@ -54,9 +54,17 @@ Create packages only when a vertical slice needs them; avoid speculative empty p
 
 ## 3. Revised gates (from the evidence-level review)
 
-### Gate 1 — Application bootstrap (currently authorized)
+### Gate 1 — Application bootstrap (implemented; awaiting review)
 
-Only after repository split and Go upgrade. Scope:
+Only after repository split and Go upgrade. Scope (all implemented):
+
+- `cmd/agenrail` (`serve`, `version`), `internal/config`, `internal/app`, `internal/httpapi`, `internal/migrations`, `internal/version`.
+- Product routes: `GET /health`, `GET /api/agenrail/v1/version`, embedded SPA `/`; security headers; PocketBase admin/installer/default API routes not mounted.
+- App migration `1767225600_create_agenrail_meta.go` creates `agenrail_meta`; tests cover clean-dir application, restart idempotency, rollback/reapply, persistence.
+- Embedded Svelte 5/Vite 8 placeholder with committed `web/dist/` and `//go:embed`; `.gitignore` no longer ignores `web/dist/`.
+- CI `.github/workflows/ci.yml` pinned to Go 1.27.5 + Node 22/pnpm 12.11.2; dependency guard `scripts/check-dependencies.sh gate1|gate2`.
+
+Original scope list:
 
 1. Product repository `Aparnap2/agenrail` with branded launch kit, Phase 0 docs/evidence, naming standardized on **Agenrail** (`AGENRAIL_*`, `agenrail_settings`, `agenrail_owners`).
 2. Go module `github.com/Aparnap2/agenrail` with `go 1.27.3` + `toolchain go1.27.5`, pinned `pocketbase v0.40.6`, committed `go.sum`.
@@ -117,9 +125,9 @@ The remaining long-range slices (from launch-kit `docs/IMPLEMENTATION_PLAN.md` /
 8. **Tests**: health/version behavior, clean data dir creation, persistence across restart, `/_/` and installer routes unavailable, migration idempotency, invalid config handling.
 9. **CI + local gates**: workflow pinned Go 1.27.5, `gofmt` check, `go vet`, `go test`, `go test -race`, CGO-free builds (linux/amd64 + arm64, darwin/amd64 + arm64, windows/amd64), frontend placeholder check/build; additive dependency-guard script ready for Gate 2.
 
-### Embedding-artifact note
+### Embedding-artifact note (resolved)
 
-`.gitignore` currently ignores `web/dist/`, but `//go:embed` requires the placeholder asset to exist at Go build time. Gate 1 must choose and document a reproducible approach: either commit the minimal built placeholder under an explicit embedded assets directory, or provide a tiny checked-in placeholder/dist with the frontend build overwriting it. The chosen approach must make fresh-checkout `go build ./...` work without Node.
+`web/dist/` is no longer ignored and is committed with the Gate 1 build output. `web/embed.go` embeds `all:dist`; a clean checkout builds with `go build ./cmd/agenrail` without Node. Rebuilding the frontend (`pnpm run build` in `web/`) overwrites `web/dist/`, and CI checks `git diff --exit-code -- web/dist` after rebuilding so committed assets cannot drift from source. `web/dist/` is deliberately excluded from `.gitignore`; local data remains under ignored `agenrail_data/`.
 
 ### Gate 1 acceptance criteria
 

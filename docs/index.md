@@ -12,5 +12,10 @@ Agenrail is a self-hosted control plane for operating AI agents across client de
 - [Configuration](configuration.md)
 - [Operations](operations.md)
 - [Roadmap](roadmap.md)
+- [Architecture decisions](architecture-decisions/README.md)
+- [Architecture validation and Gate 2 matrix](architecture-validation.md)
+- [Implementation plan](implementation-plan.md)
+- [Phase 0 spike evidence](phase0-evidence/README.md)
+- [Execution TODO](../TODO.md)
 
 The complete requirements and implementation instructions live in the repository root: [PRD.md](../PRD.md) and [CODING_AGENT_PROMPT.md](../CODING_AGENT_PROMPT.md).

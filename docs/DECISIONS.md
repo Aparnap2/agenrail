@@ -65,6 +65,16 @@ This file records decisions already established by the product specification. Im
 - **CLI/config naming and repo split (ADR-0005, executed):** Repo split completed; naming standardized; no `AGENCY_*` aliases in Gate 1.
 - **Revised gates:** Gate 1 bootstrap (authorized), Gate 2 architecture-critical integration (mandatory before gateway), Gate 3 security-sensitive product implementation (after Gate 2). See `architecture-validation.md` §7 and `implementation-plan.md` §3.
 
+## Gate 1 implementation record (2026-12-31)
+
+- **Module/toolchain:** `github.com/Aparnap2/agenrail`, `go 1.27.3`, `toolchain go1.27.5`, `pocketbase v0.40.6` only. `go.sum` committed; `go mod verify` passes. Dependency guard `scripts/check-dependencies.sh` enforces Gate 1 absence of ADK/GORM/ncruces/sqlite-vec and holds exact pins ready for Gate 2.
+- **Lifecycle:** `app.New` calls `migrations.Register()`, `pocketbase.NewWithConfig` with `DefaultDataDir`/`HideStartBanner`, `Bootstrap()`, and `RunAllMigrations()`. `App.Handler` triggers `OnServe` against a fresh product router instead of using `apis.Serve`, so PocketBase's default routes, UI, installer, and default CLI commands are never mounted. `OnTerminate` clears bootstrap on close. `Close` is idempotent.
+- **Routes:** `GET /health`, `GET /api/agenrail/v1/version`, embedded SPA at `/` with 404 for `/api/*`, `/_/*`, and missing file assets. Responses set `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and a self-only CSP.
+- **Migration:** `1767225600_create_agenrail_meta.go` creates `agenrail_meta` via PocketBase app migrations; tests prove clean apply, no rerun on restart, rollback, and reapply.
+- **Embedded UI:** Svelte 5 + Vite 8 placeholder; committed `web/dist` embedded with `//go:embed all:dist`; clean-checkout Go build requires no Node. Frontend `svelte-check` + build + committed-diff check run in CI.
+- **Evidence:** Local Go 1.27.5 gates pass (format, vet, unit, race, verify, dependency guard, five CGO-free cross-builds); binary smoke confirmed health/version/SPA, 404 for admin/installer/default API, `data.db`/`auxiliary.db` creation, restart persistence, and exit code 0 on SIGTERM.
+- **Stop point:** Gate 1 complete; Gate 2 not started.
+
 ## Still open
 
 - **ADR-0002 production driver selection:** pending Gate 2 matrix; fallback is default driver + separate `vectors.db`.
