@@ -67,7 +67,7 @@ jobs:
         run: |
           go version
           go mod verify
-          ./scripts/check-dependencies.sh gate1
+          ./scripts/check-dependencies.sh gate2
 
       - name: Check formatting
         run: test -z "$(gofmt -l .)"
@@ -112,4 +112,6 @@ jobs:
           CGO_ENABLED: "0"
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
-        run: go build -o /tmp/agenrail-${{ matrix.goos }}-${{ matrix.goarch }} ./cmd/agenrail
+        run: |
+          go build -o /tmp/agenrail-${{ matrix.goos }}-${{ matrix.goarch }} ./cmd/agenrail
+          go build ./internal/...

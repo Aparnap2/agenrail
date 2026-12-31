@@ -1,0 +1,12 @@
+Captured: 2026-12-31T07:46:44Z
+Host: Linux 7.0.0-44-generic x86_64
+Repository: /home/aparna/Desktop/agenrail
+Commit: 748cf335866a0b812c17321f7ebd435dd0af3595
+Branch: feat/gate2a-sqlite-vector-matrix
+Go version: go version go1.27.5 linux/amd64
+GOOS: linux
+GOARCH: amd64
+CGO_ENABLED: 1
+GOTOOLCHAIN: auto
+Node: v22.20.0
+pnpm: 12.11.2

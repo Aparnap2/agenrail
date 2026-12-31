@@ -1,0 +1,50 @@
+$ go test -count=1 -v ./internal/vectors ./internal/vectors/sqlitevec ./internal/vectors/gate2
+exit code: 0
+
+$ go test -run ^$ -bench BenchmarkA15 -benchmem -benchtime=50x -count=3 ./internal/vectors/gate2
+exit code: 0
+
+$ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/agenrail-gate2-linux-amd64 ./cmd/agenrail && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build ./internal/...
+exit code: 0
+
+$ CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /tmp/agenrail-gate2-linux-arm64 ./cmd/agenrail && CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build ./internal/...
+exit code: 0
+
+$ CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o /tmp/agenrail-gate2-darwin-amd64 ./cmd/agenrail && CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build ./internal/...
+exit code: 0
+
+$ CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -o /tmp/agenrail-gate2-darwin-arm64 ./cmd/agenrail && CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build ./internal/...
+exit code: 0
+
+$ CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o /tmp/agenrail-gate2-windows-amd64 ./cmd/agenrail && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build ./internal/...
+exit code: 0
+
+$ sh -c test -z "$(gofmt -l .)"
+exit code: 0
+
+$ go mod verify
+exit code: 0
+
+$ ./scripts/check-dependencies.sh gate2
+exit code: 0
+
+$ bash -c go list -m all
+exit code: 0
+
+$ go vet ./...
+exit code: 0
+
+$ go test -count=1 ./...
+exit code: 0
+
+$ go test -race -count=1 ./...
+exit code: 0
+
+$ sh -c cd web && pnpm run check
+exit code: 0
+
+$ sh -c cd web && pnpm run build
+exit code: 0
+
+$ git diff --exit-code -- web/dist
+exit code: 0

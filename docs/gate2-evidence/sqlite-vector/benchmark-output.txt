@@ -1,0 +1,18 @@
+goos: linux
+goarch: amd64
+pkg: github.com/Aparnap2/agenrail/internal/vectors/gate2
+cpu: AMD Ryzen 5 3600 6-Core Processor
+BenchmarkA15SameDBRetrieval-12        	      50	   2465166 ns/op	  128285 B/op	    1393 allocs/op
+BenchmarkA15SameDBRetrieval-12        	      50	   2623827 ns/op	  127003 B/op	    1390 allocs/op
+BenchmarkA15SameDBRetrieval-12        	      50	   2834227 ns/op	  126929 B/op	    1391 allocs/op
+BenchmarkA15SeparateDBRetrieval-12    	      50	   2934023 ns/op	  133949 B/op	    1407 allocs/op
+BenchmarkA15SeparateDBRetrieval-12    	      50	   2765148 ns/op	  133158 B/op	    1405 allocs/op
+BenchmarkA15SeparateDBRetrieval-12    	      50	   2908550 ns/op	  133917 B/op	    1405 allocs/op
+BenchmarkA15SameDBIngest-12           	      50	   1486980 ns/op	  114406 B/op	    1146 allocs/op
+BenchmarkA15SameDBIngest-12           	      50	   1352465 ns/op	  113589 B/op	    1145 allocs/op
+BenchmarkA15SameDBIngest-12           	      50	   1571680 ns/op	  114527 B/op	    1148 allocs/op
+BenchmarkA15SeparateDBIngest-12       	      50	   1503946 ns/op	  123867 B/op	    1168 allocs/op
+BenchmarkA15SeparateDBIngest-12       	      50	   1361147 ns/op	  124237 B/op	    1166 allocs/op
+BenchmarkA15SeparateDBIngest-12       	      50	   1528477 ns/op	  124502 B/op	    1167 allocs/op
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors/gate2	3.551s
