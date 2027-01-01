@@ -87,6 +87,13 @@ type SecretProvider interface {
 
 // ---- Budget -----------------------------------------------------------
 
+// stepCostResolver is an optional BudgetProvider extension (Gate 3 spend
+// ledger): when implemented, dispatch reserves with tool-aware pricing via
+// ReserveForStep instead of the amount-less Reserve.
+type stepCostResolver interface {
+	ReserveForStep(ctx context.Context, tenantID, stepID, toolName string) (reservationID string, err error)
+}
+
 // BudgetProvider reserves spend before dispatch. Prototype implementations
 // are in-memory fakes; the production ledger is Gate 3.
 type BudgetProvider interface {

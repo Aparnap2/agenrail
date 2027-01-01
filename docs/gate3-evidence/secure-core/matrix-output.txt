@@ -1,0 +1,405 @@
+=== RUN   TestRunVersion
+--- PASS: TestRunVersion (0.00s)
+=== RUN   TestRunHelpAndUnknown
+=== RUN   TestRunHelpAndUnknown/no_args
+=== RUN   TestRunHelpAndUnknown/help
+=== RUN   TestRunHelpAndUnknown/unknown
+=== RUN   TestRunHelpAndUnknown/serve_extra_args
+--- PASS: TestRunHelpAndUnknown (0.00s)
+    --- PASS: TestRunHelpAndUnknown/no_args (0.00s)
+    --- PASS: TestRunHelpAndUnknown/help (0.00s)
+    --- PASS: TestRunHelpAndUnknown/unknown (0.00s)
+    --- PASS: TestRunHelpAndUnknown/serve_extra_args (0.00s)
+=== RUN   TestRunServeRejectsInvalidConfig
+--- PASS: TestRunServeRejectsInvalidConfig (0.00s)
+PASS
+ok  	github.com/Aparnap2/agenrail/cmd/agenrail	0.036s
+=== RUN   TestAgentRuntimePermittedAndApprovalFlows
+--- PASS: TestAgentRuntimePermittedAndApprovalFlows (0.28s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/agent	0.302s
+=== RUN   TestNewBootstrapsAndMigrates
+--- PASS: TestNewBootstrapsAndMigrates (1.59s)
+=== RUN   TestPersistenceAndMigrationIdempotencyAcrossRestart
+--- PASS: TestPersistenceAndMigrationIdempotencyAcrossRestart (0.16s)
+=== RUN   TestRoutesExposeProductSurfaceOnly
+=== RUN   TestRoutesExposeProductSurfaceOnly/health
+=== RUN   TestRoutesExposeProductSurfaceOnly/version
+=== RUN   TestRoutesExposeProductSurfaceOnly/embedded_SPA
+=== RUN   TestRoutesExposeProductSurfaceOnly/PocketBase_admin_and_default_API_unavailable
+--- PASS: TestRoutesExposeProductSurfaceOnly (0.13s)
+    --- PASS: TestRoutesExposeProductSurfaceOnly/health (0.00s)
+    --- PASS: TestRoutesExposeProductSurfaceOnly/version (0.00s)
+    --- PASS: TestRoutesExposeProductSurfaceOnly/embedded_SPA (0.00s)
+    --- PASS: TestRoutesExposeProductSurfaceOnly/PocketBase_admin_and_default_API_unavailable (0.00s)
+=== RUN   TestRunServesAndShutsDownGracefully
+--- PASS: TestRunServesAndShutsDownGracefully (0.16s)
+=== RUN   TestGate3EndToEnd
+--- PASS: TestGate3EndToEnd (0.19s)
+=== RUN   TestProductionExcludesGate2Surfaces
+--- PASS: TestProductionExcludesGate2Surfaces (0.12s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/app	2.384s
+=== RUN   TestClientLifecycleAndBlueprintSnapshot
+--- PASS: TestClientLifecycleAndBlueprintSnapshot (0.06s)
+=== RUN   TestClientTokensLifecycle
+--- PASS: TestClientTokensLifecycle (0.11s)
+=== RUN   TestIntakeLinksAndFiles
+--- PASS: TestIntakeLinksAndFiles (0.10s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/clients	0.277s
+=== RUN   TestLoadDefaults
+--- PASS: TestLoadDefaults (0.00s)
+=== RUN   TestLoadOverridesAndTrims
+--- PASS: TestLoadOverridesAndTrims (0.00s)
+=== RUN   TestLoadRejectsInvalidValues
+=== RUN   TestLoadRejectsInvalidValues/listen_missing_port
+=== RUN   TestLoadRejectsInvalidValues/listen_bad_port
+=== RUN   TestLoadRejectsInvalidValues/listen_port_out_of_range
+=== RUN   TestLoadRejectsInvalidValues/unknown_log_level
+=== RUN   TestLoadRejectsInvalidValues/data_dir_NUL
+--- PASS: TestLoadRejectsInvalidValues (0.00s)
+    --- PASS: TestLoadRejectsInvalidValues/listen_missing_port (0.00s)
+    --- PASS: TestLoadRejectsInvalidValues/listen_bad_port (0.00s)
+    --- PASS: TestLoadRejectsInvalidValues/listen_port_out_of_range (0.00s)
+    --- PASS: TestLoadRejectsInvalidValues/unknown_log_level (0.00s)
+    --- PASS: TestLoadRejectsInvalidValues/data_dir_NUL (0.00s)
+=== RUN   TestLoadNilLookupRejected
+--- PASS: TestLoadNilLookupRejected (0.00s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/config	0.008s
+=== RUN   TestC04ConcurrentDispatchAtMostOnce
+--- PASS: TestC04ConcurrentDispatchAtMostOnce (0.11s)
+=== RUN   TestC04ApproveVsRejectRaceSingleDecision
+--- PASS: TestC04ApproveVsRejectRaceSingleDecision (0.44s)
+=== RUN   TestC08NoTransactionHeldDuringProviderCall
+--- PASS: TestC08NoTransactionHeldDuringProviderCall (0.06s)
+=== RUN   TestC14StateMachineInvariants
+--- PASS: TestC14StateMachineInvariants (0.08s)
+=== RUN   TestPoC3CrashHelperProcess
+    crash_helper_test.go:27: poc3 crash helper process only
+--- SKIP: TestPoC3CrashHelperProcess (0.00s)
+=== RUN   TestC09CrashFaultMatrix
+=== RUN   TestC09CrashFaultMatrix/crash_after_pending_persisted_before_approval
+=== RUN   TestC09CrashFaultMatrix/crash_after_approval_before_claim
+=== RUN   TestC09CrashFaultMatrix/crash_after_claim_before_provider
+=== RUN   TestC09CrashFaultMatrix/crash_after_provider_success_before_recording
+=== RUN   TestC09CrashFaultMatrix/crash_after_ambiguous_provider_response_before_recording
+=== RUN   TestC09CrashFaultMatrix/crash_after_recording_before_delivery_replays_stored_result
+--- PASS: TestC09CrashFaultMatrix (0.25s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_pending_persisted_before_approval (0.05s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_approval_before_claim (0.06s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_claim_before_provider (0.03s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_provider_success_before_recording (0.03s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_ambiguous_provider_response_before_recording (0.04s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_recording_before_delivery_replays_stored_result (0.03s)
+=== RUN   TestC09SIGKILLPendingApprovalSurvives
+--- PASS: TestC09SIGKILLPendingApprovalSurvives (0.04s)
+=== RUN   TestC05CanonicalizeDeterminism
+=== RUN   TestC05CanonicalizeDeterminism/key_order
+=== RUN   TestC05CanonicalizeDeterminism/int_vs_float
+=== RUN   TestC05CanonicalizeDeterminism/json_numbers
+=== RUN   TestC05CanonicalizeDeterminism/null_vs_absent
+=== RUN   TestC05CanonicalizeDeterminism/nested_reorder
+=== RUN   TestC05CanonicalizeDeterminism/unicode_stable
+=== RUN   TestC05CanonicalizeDeterminism/array_order
+=== RUN   TestC05CanonicalizeDeterminism/value_change
+=== RUN   TestC05CanonicalizeDeterminism/present_vs_absent
+=== RUN   TestC05CanonicalizeDeterminism/unicode_bytes
+=== RUN   TestC05CanonicalizeDeterminism/string_vs_number
+--- PASS: TestC05CanonicalizeDeterminism (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/key_order (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/int_vs_float (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/json_numbers (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/null_vs_absent (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/nested_reorder (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/unicode_stable (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/array_order (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/value_change (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/present_vs_absent (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/unicode_bytes (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/string_vs_number (0.00s)
+=== RUN   TestC05DigestCoversAllExecutionFields
+=== RUN   TestC05DigestCoversAllExecutionFields/policy_ver
+=== RUN   TestC05DigestCoversAllExecutionFields/tenant
+=== RUN   TestC05DigestCoversAllExecutionFields/tool_name
+=== RUN   TestC05DigestCoversAllExecutionFields/args
+=== RUN   TestC05DigestCoversAllExecutionFields/secret_slot
+=== RUN   TestC05DigestCoversAllExecutionFields/exec_params
+=== RUN   TestC05DigestCoversAllExecutionFields/tool_version
+=== RUN   TestC05DigestCoversAllExecutionFields/connector
+=== RUN   TestC05DigestCoversAllExecutionFields/secret_ver
+--- PASS: TestC05DigestCoversAllExecutionFields (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/policy_ver (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/tenant (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/tool_name (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/args (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/secret_slot (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/exec_params (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/tool_version (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/connector (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/secret_ver (0.00s)
+=== RUN   TestC06MutationAfterApprovalInvalidates
+=== RUN   TestC06MutationAfterApprovalInvalidates/args_tampered_in_ledger
+=== RUN   TestC06MutationAfterApprovalInvalidates/tool_version_bumped
+=== RUN   TestC06MutationAfterApprovalInvalidates/policy_version_bumped
+=== RUN   TestC06MutationAfterApprovalInvalidates/secret_version_bumped
+=== RUN   TestC06MutationAfterApprovalInvalidates/exec_params_changed
+--- PASS: TestC06MutationAfterApprovalInvalidates (0.14s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/args_tampered_in_ledger (0.02s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/tool_version_bumped (0.03s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/policy_version_bumped (0.03s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/secret_version_bumped (0.02s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/exec_params_changed (0.04s)
+=== RUN   TestC01ADKToolExecutesOnceUnderServerTenant
+--- PASS: TestC01ADKToolExecutesOnceUnderServerTenant (0.04s)
+=== RUN   TestC02SensitiveCreatesDurablePendingApproval
+--- PASS: TestC02SensitiveCreatesDurablePendingApproval (0.03s)
+=== RUN   TestC03ApproveRejectExpirePaths
+=== RUN   TestC03ApproveRejectExpirePaths/approve_then_dispatch_once
+=== RUN   TestC03ApproveRejectExpirePaths/reject_never_dispatches
+=== RUN   TestC03ApproveRejectExpirePaths/expired_approval_never_dispatches
+--- PASS: TestC03ApproveRejectExpirePaths (0.07s)
+    --- PASS: TestC03ApproveRejectExpirePaths/approve_then_dispatch_once (0.03s)
+    --- PASS: TestC03ApproveRejectExpirePaths/reject_never_dispatches (0.02s)
+    --- PASS: TestC03ApproveRejectExpirePaths/expired_approval_never_dispatches (0.03s)
+=== RUN   TestC11ExternalHandlerParity
+--- PASS: TestC11ExternalHandlerParity (0.04s)
+=== RUN   TestC12LedgerAuthorityOverADKEvents
+--- PASS: TestC12LedgerAuthorityOverADKEvents (0.05s)
+=== RUN   TestC13SanitizedSurfaces
+=== RUN   TestC13SanitizedSurfaces/request_with_sentinel_rejected_cleanly
+=== RUN   TestC13SanitizedSurfaces/leaky_provider_result_and_error_are_redacted
+--- PASS: TestC13SanitizedSurfaces (0.04s)
+    --- PASS: TestC13SanitizedSurfaces/request_with_sentinel_rejected_cleanly (0.02s)
+    --- PASS: TestC13SanitizedSurfaces/leaky_provider_result_and_error_are_redacted (0.02s)
+=== RUN   TestC10AmbiguousTimeoutReconcilesWithoutDuplicate
+--- PASS: TestC10AmbiguousTimeoutReconcilesWithoutDuplicate (0.03s)
+=== RUN   TestC10UnknownOutcomeStaysUncertainThenSameKeyRedispatchDedupes
+--- PASS: TestC10UnknownOutcomeStaysUncertainThenSameKeyRedispatchDedupes (0.04s)
+=== RUN   TestC15DeterministicErrorBecomesFailedSanitized
+--- PASS: TestC15DeterministicErrorBecomesFailedSanitized (0.04s)
+=== RUN   TestC15ContextTimeoutBecomesUncertain
+--- PASS: TestC15ContextTimeoutBecomesUncertain (0.13s)
+=== RUN   TestC07PreDispatchRevalidationBlocks
+=== RUN   TestC07PreDispatchRevalidationBlocks/policy_flips_to_deny
+=== RUN   TestC07PreDispatchRevalidationBlocks/budget_exhausted
+=== RUN   TestC07PreDispatchRevalidationBlocks/secret_revoked
+=== RUN   TestC07PreDispatchRevalidationBlocks/tool_deregistered
+=== RUN   TestC07PreDispatchRevalidationBlocks/wrong_tenant_actor
+=== RUN   TestC07PreDispatchRevalidationBlocks/empty_tenant_context
+=== RUN   TestC07PreDispatchRevalidationBlocks/approval_expired_before_dispatch
+=== RUN   TestC07PreDispatchRevalidationBlocks/schema_requires_new_arg
+--- PASS: TestC07PreDispatchRevalidationBlocks (0.18s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/policy_flips_to_deny (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/budget_exhausted (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/secret_revoked (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/tool_deregistered (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/wrong_tenant_actor (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/empty_tenant_context (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/approval_expired_before_dispatch (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/schema_requires_new_arg (0.02s)
+=== RUN   TestD01TokenLifecycleFailures
+--- PASS: TestD01TokenLifecycleFailures (0.06s)
+=== RUN   TestD02TenantInjectionViaHTTP
+=== RUN   TestD02TenantInjectionViaHTTP/query_param
+=== RUN   TestD02TenantInjectionViaHTTP/headers
+=== RUN   TestD02TenantInjectionViaHTTP/body_client_id
+--- PASS: TestD02TenantInjectionViaHTTP (0.03s)
+    --- PASS: TestD02TenantInjectionViaHTTP/query_param (0.00s)
+    --- PASS: TestD02TenantInjectionViaHTTP/headers (0.00s)
+    --- PASS: TestD02TenantInjectionViaHTTP/body_client_id (0.00s)
+=== RUN   TestD03CrossTenantExecutionResources
+--- PASS: TestD03CrossTenantExecutionResources (0.03s)
+=== RUN   TestD07RepositoryLevelTamperingInvalidates
+=== RUN   TestD07RepositoryLevelTamperingInvalidates/step_tenant_tampered
+=== RUN   TestD07RepositoryLevelTamperingInvalidates/approval_digest_tampered
+=== RUN   TestD07RepositoryLevelTamperingInvalidates/run_tenant_tampered
+--- PASS: TestD07RepositoryLevelTamperingInvalidates (0.07s)
+    --- PASS: TestD07RepositoryLevelTamperingInvalidates/step_tenant_tampered (0.02s)
+    --- PASS: TestD07RepositoryLevelTamperingInvalidates/approval_digest_tampered (0.03s)
+    --- PASS: TestD07RepositoryLevelTamperingInvalidates/run_tenant_tampered (0.02s)
+=== RUN   TestD08TokenRevocationBlocksDispatch
+--- PASS: TestD08TokenRevocationBlocksDispatch (0.02s)
+=== RUN   TestD12PrototypeSchemaMigrateAndRepair
+--- PASS: TestD12PrototypeSchemaMigrateAndRepair (0.04s)
+=== RUN   TestD13SecretSweepExecutionStore
+--- PASS: TestD13SecretSweepExecutionStore (0.03s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/execution	2.118s
+=== RUN   TestGatewayAllowPathSpendAndScopes
+--- PASS: TestGatewayAllowPathSpendAndScopes (0.18s)
+=== RUN   TestGatewayApprovalFlowWithVaultSecret
+--- PASS: TestGatewayApprovalFlowWithVaultSecret (0.16s)
+=== RUN   TestGatewayBudgetCapAndConcurrentReserve
+--- PASS: TestGatewayBudgetCapAndConcurrentReserve (0.15s)
+=== RUN   TestGatewayLoopBreaker
+--- PASS: TestGatewayLoopBreaker (0.19s)
+=== RUN   TestHTTPConnectorSSRFHardening
+--- PASS: TestHTTPConnectorSSRFHardening (0.00s)
+=== RUN   TestGatewayHeartbeat
+--- PASS: TestGatewayHeartbeat (0.11s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/gateway	0.799s
+?   	github.com/Aparnap2/agenrail/internal/httpapi	[no test files]
+=== RUN   TestKnowledgeIngestAndTenantSearch
+--- PASS: TestKnowledgeIngestAndTenantSearch (1.50s)
+=== RUN   TestKnowledgePDFExtractionAndDelete
+--- PASS: TestKnowledgePDFExtractionAndDelete (0.06s)
+=== RUN   TestKnowledgeConnector
+--- PASS: TestKnowledgeConnector (0.05s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/knowledge	1.639s
+=== RUN   TestMigrationRollbackAndReapply
+--- PASS: TestMigrationRollbackAndReapply (1.58s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/migrations	1.619s
+=== RUN   TestD03CrossTenantRecordsAndFiles
+--- PASS: TestD03CrossTenantRecordsAndFiles (0.04s)
+=== RUN   TestD02ClaimedTenantRejectedByHook
+--- PASS: TestD02ClaimedTenantRejectedByHook (0.03s)
+=== RUN   TestD09RealtimeBrokerTenantAuthorization
+--- PASS: TestD09RealtimeBrokerTenantAuthorization (0.45s)
+=== RUN   TestD10OwnerBootstrapRaceSafe
+--- PASS: TestD10OwnerBootstrapRaceSafe (0.02s)
+=== RUN   TestD11ADKWebLoopbackOnlyAndAbsentFromProduction
+--- PASS: TestD11ADKWebLoopbackOnlyAndAbsentFromProduction (0.00s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/security	0.552s
+=== RUN   TestB10ConcurrentAccessAndCleanupRace
+--- PASS: TestB10ConcurrentAccessAndCleanupRace (0.28s)
+=== RUN   TestCrashHelperProcess
+    crash_helper_test.go:29: crash helper process only
+--- SKIP: TestCrashHelperProcess (0.00s)
+=== RUN   TestB05CrashDuringExecutionRecovers
+--- PASS: TestB05CrashDuringExecutionRecovers (0.07s)
+=== RUN   TestD04SessionOwnershipTenantScoped
+--- PASS: TestD04SessionOwnershipTenantScoped (0.03s)
+=== RUN   TestB02InterruptedRunRecoversExistingSession
+--- PASS: TestB02InterruptedRunRecoversExistingSession (0.06s)
+=== RUN   TestB05ExecutingStateRequiresReconciliation
+--- PASS: TestB05ExecutingStateRequiresReconciliation (0.03s)
+=== RUN   TestB08RetentionCleanupBoundariesAndProtection
+--- PASS: TestB08RetentionCleanupBoundariesAndProtection (0.07s)
+=== RUN   TestB08StaleTerminalLinkRemovedByCleanup
+--- PASS: TestB08StaleTerminalLinkRemovedByCleanup (0.04s)
+=== RUN   TestB07SecretSentinelNeverPersisted
+--- PASS: TestB07SecretSentinelNeverPersisted (0.02s)
+=== RUN   TestB01FakeModelTurnPersistsAcrossReopen
+--- PASS: TestB01FakeModelTurnPersistsAcrossReopen (0.05s)
+=== RUN   TestB03OrphanSessionAndMissingRunDetected
+--- PASS: TestB03OrphanSessionAndMissingRunDetected (0.03s)
+=== RUN   TestB04RunWithoutSessionFailsClosed
+--- PASS: TestB04RunWithoutSessionFailsClosed (0.03s)
+=== RUN   TestB06OpenFailsClosedOnBadDatabase
+--- PASS: TestB06OpenFailsClosedOnBadDatabase (0.00s)
+=== RUN   TestB09BackupRestoreConsistentSnapshot
+--- PASS: TestB09BackupRestoreConsistentSnapshot (0.05s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/sessions	0.799s
+=== RUN   TestVaultRoundTripRotateRevokeExpiry
+--- PASS: TestVaultRoundTripRotateRevokeExpiry (0.05s)
+=== RUN   TestVaultWrongKeyAndMissingKeyFailClosed
+--- PASS: TestVaultWrongKeyAndMissingKeyFailClosed (0.03s)
+=== RUN   TestVaultTamperAndAADBinding
+--- PASS: TestVaultTamperAndAADBinding (0.06s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vault	0.156s
+=== RUN   TestA13FileURIForOS
+=== RUN   TestA13FileURIForOS/unix_absolute
+=== RUN   TestA13FileURIForOS/unix_relative
+=== RUN   TestA13FileURIForOS/unix_special_characters
+=== RUN   TestA13FileURIForOS/unix_unicode
+=== RUN   TestA13FileURIForOS/windows_drive_with_backslashes_and_special_characters
+=== RUN   TestA13FileURIForOS/windows_drive_with_forward_slashes
+=== RUN   TestA13FileURIForOS/windows_relative
+=== RUN   TestA13FileURIForOS/windows_UNC_backslashes
+=== RUN   TestA13FileURIForOS/windows_UNC_forward_slashes
+--- PASS: TestA13FileURIForOS (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_absolute (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_relative (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_special_characters (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_unicode (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_drive_with_backslashes_and_special_characters (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_drive_with_forward_slashes (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_relative (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_UNC_backslashes (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_UNC_forward_slashes (0.00s)
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/empty
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/nul_byte
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_drive_relative
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_incomplete_UNC
+--- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/empty (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/nul_byte (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_drive_relative (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_incomplete_UNC (0.00s)
+=== RUN   TestA13FileDSNEncodesPragmasInOrder
+--- PASS: TestA13FileDSNEncodesPragmasInOrder (0.00s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors	0.008s
+=== RUN   TestCrashHelperProcess
+    crash_helper_test.go:32: crash helper process only
+--- SKIP: TestCrashHelperProcess (0.00s)
+=== RUN   TestA12CrashRecoverySIGKILLDuringWrites
+--- PASS: TestA12CrashRecoverySIGKILLDuringWrites (2.51s)
+=== RUN   TestA11PocketBaseAuthFlowsWithNcruces
+--- PASS: TestA11PocketBaseAuthFlowsWithNcruces (0.31s)
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/data-concurrent
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/data-nonconcurrent
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/aux-concurrent
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/aux-nonconcurrent
+--- PASS: TestA06PerConnectionPragmasOnBothDatabases (0.05s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/data-concurrent (0.00s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/data-nonconcurrent (0.00s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/aux-concurrent (0.00s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/aux-nonconcurrent (0.00s)
+=== RUN   TestA10PocketBaseRealtimeSSEUnderConcurrentWriteLoad
+--- PASS: TestA10PocketBaseRealtimeSSEUnderConcurrentWriteLoad (0.16s)
+=== RUN   TestA07RestartReopenPreservesVectorAndPocketBaseData
+--- PASS: TestA07RestartReopenPreservesVectorAndPocketBaseData (0.05s)
+=== RUN   TestA08BackupRestoreIntoFreshDataDir
+--- PASS: TestA08BackupRestoreIntoFreshDataDir (0.08s)
+=== RUN   TestA09MigrationRollbackReapplyWithVectorData
+--- PASS: TestA09MigrationRollbackReapplyWithVectorData (0.05s)
+=== RUN   TestA01PooledConnectionsExposeVectorModule
+=== RUN   TestA01PooledConnectionsExposeVectorModule/data-concurrent
+=== RUN   TestA01PooledConnectionsExposeVectorModule/aux-concurrent
+--- PASS: TestA01PooledConnectionsExposeVectorModule (0.11s)
+    --- PASS: TestA01PooledConnectionsExposeVectorModule/data-concurrent (0.03s)
+    --- PASS: TestA01PooledConnectionsExposeVectorModule/aux-concurrent (0.02s)
+=== RUN   TestA02CreateVectorTableOnOneConnectionQueryFromAnother
+--- PASS: TestA02CreateVectorTableOnOneConnectionQueryFromAnother (0.05s)
+=== RUN   TestA03ConcurrentVectorInsertsAcrossPooledConnections
+--- PASS: TestA03ConcurrentVectorInsertsAcrossPooledConnections (0.15s)
+=== RUN   TestA04ConcurrentTenantFilteredKNN
+--- PASS: TestA04ConcurrentTenantFilteredKNN (0.08s)
+=== RUN   TestA05PoolChurnRetainsVectorModuleAndPragmas
+--- PASS: TestA05PoolChurnRetainsVectorModuleAndPragmas (0.43s)
+=== RUN   TestD10CollectionHookEnforcesTenantClaim
+--- PASS: TestD10CollectionHookEnforcesTenantClaim (0.05s)
+=== RUN   TestD10ConcurrentSuperuserBootstrapExactlyOnce
+--- PASS: TestD10ConcurrentSuperuserBootstrapExactlyOnce (0.11s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors/gate2	4.210s
+=== RUN   TestStoreUpsertSearchDeleteAndTenantIsolation
+--- PASS: TestStoreUpsertSearchDeleteAndTenantIsolation (1.42s)
+=== RUN   TestStoreValidation
+--- PASS: TestStoreValidation (0.01s)
+=== RUN   TestA13OpenSpecialCharacterPath
+--- PASS: TestA13OpenSpecialCharacterPath (0.01s)
+=== RUN   TestA13OpenRelativeSpecialCharacterPath
+--- PASS: TestA13OpenRelativeSpecialCharacterPath (0.02s)
+=== RUN   TestD05TenantFilteringAdversarial
+--- PASS: TestD05TenantFilteringAdversarial (0.02s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors/sqlitevec	1.492s
+=== RUN   TestGet
+--- PASS: TestGet (0.00s)
+=== RUN   TestStringContainsAllFields
+--- PASS: TestStringContainsAllFields (0.00s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/version	0.007s
+?   	github.com/Aparnap2/agenrail/web	[no test files]

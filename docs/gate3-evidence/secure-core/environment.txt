@@ -1,0 +1,10 @@
+Captured: 2027-01-01T05:39:48Z
+Host: Linux 7.0.0-44-generic x86_64
+Repository: /home/aparna/Desktop/agenrail
+Commit: b34e28537e19f9681b8d9cc9212b85b9875488ad
+Branch: feat/gate3-secure-product-core
+Go version: go version go1.27.5 linux/amd64
+GOOS: linux
+GOARCH: amd64
+CGO_ENABLED: 1
+GOTOOLCHAIN: auto

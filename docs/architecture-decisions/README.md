@@ -9,6 +9,7 @@ Phase 0 records for decisions verified on 2026-12-31 and updated after the evide
 | [0003](0003-adk-session-persistence.md) | ADK session persistence | Accepted — recovery/retention proved in G2-2 (pending merge) |
 | [0004](0004-approval-contract.md) | Durable approval contract independent of ADK confirmation | Accepted — contract proved in POC 3/G2-3 (pending merge) |
 | [0005](0005-repo-split-and-naming.md) | Repository split, module path, and config naming | Accepted and executed |
+| [0006](0006-build-tag-driver-wiring.md) | Canonical builds use `-tags no_default_driver` | Accepted (Gate 3) |
 
 Evidence: `../architecture-validation.md` and `../phase0-evidence/`.
 

@@ -390,7 +390,11 @@ func (s *Service) dispatchInternal(ctx context.Context, rec stepRecord) (Outcome
 
 	reservationID := rec.ReservationID
 	if reservationID == "" {
-		reservationID, err = s.budgets.Reserve(ctx, rec.TenantID, rec.ID)
+		if resolver, ok := s.budgets.(stepCostResolver); ok {
+			reservationID, err = resolver.ReserveForStep(ctx, rec.TenantID, rec.ID, rec.ToolName)
+		} else {
+			reservationID, err = s.budgets.Reserve(ctx, rec.TenantID, rec.ID)
+		}
 		if err != nil {
 			_, _ = s.transitionStep(ctx, rec, []string{StatusExecuting}, StatusFailed,
 				map[string]any{"error_text": s.redactText("budget reserve failed")}, "budget_reserve_failed", map[string]any{})

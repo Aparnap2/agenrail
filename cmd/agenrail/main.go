@@ -31,6 +31,14 @@ func run(args []string, stdout, stderr io.Writer, lookup config.LookupFunc) int 
 			return 2
 		}
 		return runServe(stdout, stderr, lookup)
+	case "doctor":
+		if len(args) != 1 {
+			fmt.Fprintln(stderr, "agenrail doctor: unexpected arguments")
+			return 2
+		}
+		return runDoctor(stdout, stderr, lookup)
+	case "dev-agent":
+		return runDevAgent(args[1:], stdout, stderr, lookup)
 	case "version":
 		if len(args) != 1 {
 			fmt.Fprintln(stderr, "agenrail version: unexpected arguments")
@@ -85,6 +93,8 @@ func usage(w io.Writer) {
 
 Usage:
   agenrail serve     Start the self-hosted application
+  agenrail doctor    Check data directory, key files, and configuration
+  agenrail dev-agent Start local-only ADK Web (loopback; dev only)
   agenrail version   Print version and dependency metadata
   agenrail help      Show this help
 
