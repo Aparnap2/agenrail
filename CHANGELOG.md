@@ -4,9 +4,16 @@ All notable changes to Agenrail will be documented here.
 
 This project is in pre-release development. No stable release has been published yet.
 
-## Unreleased — Gate 2 planning and docs refresh
+## Unreleased — Gate 2 architecture proof (complete, pending merge review)
 
-- Added `docs/gate2-execution-plan.md` with isolated Gate 2A–2D test tasks, missing-test inventory, decision rules, and exit criteria (planning only; no Gate 2 implementation or dependency additions).
+- **G2-1 (PR #3):** SQLite/vector-store matrix A01–A15; ADR-0002 finalized — same-DB ncruces `v0.19.0` + sqlite-vec `v0.1.7-alpha.2` approved eligible (production wiring unchanged). Evidence: `docs/gate2-evidence/sqlite-vector/`.
+- **G2-2 (PR #4):** ADK session factory/recovery/retention B01–B10 on `adk_sessions.db`; ADR-0003 accepted. Evidence: `docs/gate2-evidence/adk-sessions/`.
+- **G2-3 (PR #5):** POC 3 unified execution + durable approvals C01–C15 (`internal/execution` prototype); ADR-0004 accepted. Evidence: `docs/gate2-evidence/poc3/`.
+- **G2-4 (PR #6):** tenant hardening + adversarial proof D01–D14 (token lifecycle, repository-level isolation, vector filters, bootstrap/hooks, ADK Web loopback). Evidence: `docs/gate2-evidence/tenant-security/`.
+- **G2-5 (exit review):** evidence index (`docs/gate2-evidence/README.md`), final whole-module capture, Gate 3 authorization request. Gate 3 remains blocked pending human review/merge and explicit authorization.
+- Added `docs/testing-strategy.md` (risk-based strategy, release gates, failure-injection matrix).
+- Dependency guard `gate2` mode now requires the exact ADK/glebarez/GORM/ncruces/sqlite-vec pins; CI uses gate2 and cross-builds `./internal/...`.
+- Earlier in this cycle: added `docs/gate2-execution-plan.md` with isolated Gate 2A–2D test tasks, missing-test inventory, decision rules, and exit criteria.
 - Updated docs index, implementation plan, TODO, and changelog to reference the Gate 2 plan.
 - Refreshed README, roadmap, getting-started, architecture, security, operations, agent-integration, and ADR docs for Gate 1 completion (`v0.1.0-gate1`) and Gate 2 plan-only status.
 - Added `brand/agenrail-logo-dark.svg` and dark-mode logo selection for README/docs; documented brand palette/usage and refreshed SEO metadata notes.

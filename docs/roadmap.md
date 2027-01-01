@@ -5,7 +5,7 @@ This roadmap is a planning baseline. A feature is complete only when implementat
 | Gate | Scope | Status |
 |---|---|---|
 | Gate 1 | Application bootstrap | **Complete** — merged as PR #1, tagged `v0.1.0-gate1` (`c975e9f`) |
-| Gate 2 | Architecture proof | **Not started** — execution plan prepared only ([gate2-execution-plan.md](gate2-execution-plan.md)) |
+| Gate 2 | Architecture proof | **Complete, pending merge review** — G2-1–G2-5 implemented on stacked PRs #3–#6 + exit review ([evidence index](gate2-evidence/README.md)) |
 | Gate 3 | Secure product core | **Blocked by Gate 2** |
 | Gate 4 | Operator experience | Pending |
 | Gate 5 | Production readiness and release | Pending |
@@ -18,7 +18,7 @@ Do not start secret handling, provider integrations, or production gateway execu
 - Embedded PocketBase library lifecycle with the default pure-Go SQLite driver; product routes only (`/health`, `/api/agenrail/v1/version`, embedded SPA), with PocketBase admin UI/installer/default API/default CLI commands unexposed.
 - Initial `agenrail_meta` migration, config validation for `AGENRAIL_*`, graceful shutdown, embedded Svelte placeholder, dependency guard, and Go 1.27.5 CI gates.
 
-## Gate 2 — Architecture proof (next; plan only)
+## Gate 2 — Architecture proof (complete, pending merge)
 
 The defining risk is whether Agenrail can safely execute, pause, recover, and resume an agent tool call across tenant boundaries and process crashes. POC 3 is the central milestone. The isolated tasks, missing-test matrix, decision rules, and exit criteria are in [gate2-execution-plan.md](gate2-execution-plan.md):
 

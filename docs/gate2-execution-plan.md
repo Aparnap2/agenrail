@@ -1,6 +1,6 @@
 # Gate 2 execution plan — architecture proof
 
-_Status: **Plan only** (2026-12-31). This document adds no Gate 2 implementation, no dependency additions, and no database-driver change._
+_Status: **Implemented (G2-1–G2-5), pending stacked-PR merge review** (2026-12-31). This document was the original plan (no implementation); the implementation landed in PRs #3–#6 plus the G2-5 exit review, with evidence indexed in [gate2-evidence/README.md](gate2-evidence/README.md). Production driver wiring remains unchanged pending Gate 3._
 
 _Baseline: `v0.1.0-gate1` → `c975e9f` on `main` (`Aparnap2/agenrail`). Gate 1 is merged, tagged, and CI-verified. The PocketBase fork (`Aparnap2/pocketbase` / `/home/aparna/Desktop/Agenrail`) is untouched and must stay untouched._
 

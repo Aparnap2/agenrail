@@ -10,7 +10,7 @@
 
 Agenrail is a self-hosted control plane for operating AI agents across client deployments.
 
-> **Current baseline:** Gate 1 application bootstrap is complete and tagged `v0.1.0-gate1`. Gate 2 G2-1 (SQLite/vector matrix) is implemented on `feat/gate2a-sqlite-vector-matrix` (pending merge); later Gate 2 tasks are pending.
+> **Current baseline:** Gate 1 application bootstrap is complete and tagged `v0.1.0-gate1`. Gate 2 is implemented (G2-1–G2-5) on stacked branches pending merge review; Gate 3 remains blocked until human review/merge and explicit authorization. See the [Gate 2 evidence index](gate2-evidence/README.md).
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # Agenrail — Execution TODO
 
-_Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_AGENT_PROMPT.md` (use the branded Agenrail versions from the launch kit). This file is the working checklist. Gate 2 task breakdown lives in [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md) (plan only; no Gate 2 code started)._
+_Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_AGENT_PROMPT.md` (use the branded Agenrail versions from the launch kit). This file is the working checklist. Gate 2 task breakdown lives in [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md); Gate 2 is implemented (G2-1–G2-5) on stacked PRs #3–#6 + exit review, pending merge. Evidence: [`docs/gate2-evidence/README.md`](docs/gate2-evidence/README.md)._
 
 ## Current state snapshot (updated 2026-12-31 after Gate 1 merge and Gate 2 planning)
 
@@ -11,7 +11,7 @@ _Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_
 - Gate 1 code exists: `cmd/agenrail` (`serve`, `version`), `internal/{app,config,httpapi,migrations,version}`, embedded Svelte placeholder in `web/` with committed `web/dist/`, dependency guard `scripts/check-dependencies.sh`, and `.github/workflows/ci.yml`.
 - Local Gate 1 gates pass (Go 1.27.5): `go mod verify`, dependency guard, gofmt, vet, tests, race tests, five CGO-free cross-builds, frontend check/build, and binary smoke test (health/version/embedded UI/404 admin/graceful restart persistence).
 - Tools: Go `1.27.5` at `/home/aparna/.local/bin/go` (`GOROOT=/home/aparna/.local/go1.27.5`), Node `v22.20.0`, pnpm `12.11.2`, Docker `29.10.2`, Git `2.43.0`, GNU Make `4.3`.
-- **Gate 2 is not authorized/started.** Same-DB ncruces decision, ADK recovery, and POC 3 remain pending. Gate 2 execution plan prepared at `docs/gate2-execution-plan.md` (plan only).
+- **Gate 2 implemented (G2-1–G2-5), pending stacked-PR merge review.** Same-DB ncruces approved eligible (ADR-0002); ADK recovery (ADR-0003), POC 3 approvals (ADR-0004), and adversarial tenant proof (D01–D14) all passed with evidence. Gate 3 remains blocked pending human review/merge and explicit authorization.
 
 > ✅ **Split executed 2026-12-31:** fork renamed `Aparnap2/pocketbase` with local `origin`/`upstream`; separate non-fork product repo `Aparnap2/agenrail`; product workspace `/home/aparna/Desktop/agenrail`; launch kit + Phase 0 docs/evidence copied and pushed. No product code in the fork.
 
@@ -62,7 +62,7 @@ _Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_
 
 ## 1. Phase 0 — Architecture and compatibility validation (docs only, wait for review)
 
-> **Status (2026-12-31): validation executed; evidence-level review completed; repo split/Go 1.27.5 upgrade executed; Gate 1 bootstrap complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`. Gate 2 execution plan prepared at `docs/gate2-execution-plan.md` (plan only); Gate 2 implementation has not started.**
+> **Status (2026-12-31): validation executed; evidence-level review completed; repo split/Go 1.27.5 upgrade executed; Gate 1 bootstrap complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`. Gate 2 implemented on stacked PRs #3–#6 + exit review (pending merge); Gate 3 blocked pending review/merge and explicit authorization.**
 
 - [x] **1.1** Inspect the initialized repo tree; record baseline.
 - [x] **1.2** Propose Go module path/name and dependency structure (PocketBase imported as library, no second backend framework).
@@ -148,15 +148,15 @@ Suggested branch naming: `feat/<phase-slug>` from `main`. Gates per phase: `gofm
 - [x] CI pinned Go 1.27.5: gofmt check, vet, tests, `-race`, CGO-free cross-builds, frontend placeholder check/build; dependency guard script ready for Gate 2.
 - **Done when:** local gates + CI-equivalent all green, single binary starts on clean data dir, health/version respond, restarts preserve data, and no PocketBase default admin/installer surface is exposed. **Stop and report Gate 1; do not start Gate 2.**
 
-### Gate 2 — Architecture-critical integration (required before gateway; plan only)
+### Gate 2 — Architecture-critical integration (required before gateway; complete, pending merge)
 
-_Execution plan: [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md). Gate 2 implementation has not started._
+_Execution plan: [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md). Evidence index: [`docs/gate2-evidence/README.md`](docs/gate2-evidence/README.md)._
 
-- [ ] Full ncruces/sqlite-vec connection-pool matrix (ADR-0002) with reproducible evidence; final production driver decision recorded.
-- [ ] ADK session `adk_sessions.db` factory/interface + recovery contract + retention/cleanup tests (ADR-0003).
-- [ ] POC 3 unified execution + durable approval state machine incl. `uncertain`, canonical digest, idempotency, atomic claim, revalidation, concurrency/crash tests (ADR-0004).
-- [ ] Remaining POC 1/2 items (owner bootstrap shape, hooks, realtime, rollback, local-only ADK Web).
-- **Done when:** Gate 2 matrix/POCs pass and ADR-0002 is finalized. Gateway/security-sensitive product work remains blocked until then.
+- [x] Full ncruces/sqlite-vec connection-pool matrix (ADR-0002) with reproducible evidence; final production driver decision recorded.
+- [x] ADK session `adk_sessions.db` factory/interface + recovery contract + retention/cleanup tests (ADR-0003).
+- [x] POC 3 unified execution + durable approval state machine incl. `uncertain`, canonical digest, idempotency, atomic claim, revalidation, concurrency/crash tests (ADR-0004).
+- [x] Remaining POC 1/2 items (owner bootstrap shape, hooks, realtime, rollback, local-only ADK Web).
+- **Done when:** Gate 2 matrix/POCs pass and ADR-0002 is finalized. Gateway/security-sensitive product work remains blocked until the stacked PRs are reviewed/merged and Gate 3 is explicitly authorized.
 
 ### Gate 3 / Slice 2 — Master key, envelope encryption, secret vault
 - [ ] Master key load from env or atomic generation to `.master.key` with `0600` (fail visibly if can't secure).

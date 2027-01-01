@@ -1,6 +1,6 @@
 # ADR-0001 — Pin dependencies and Go toolchain
 
-**Status:** Accepted with conditions (2026-12-31)
+**Status:** Accepted with conditions (2026-12-31) — Gate 2 enablement note: G2-1 enabled ncruces/sqlite-vec and G2-2 enabled ADK/glebarez/GORM under the exact pins below, enforced by `scripts/check-dependencies.sh gate2`; see [ADR-0002](./0002-sqlite-driver-and-vector-store.md) and [ADR-0003](./0003-adk-session-persistence.md).
 **Phase 0 review:** conditionally approved after evidence-level review.
 
 ## Context
