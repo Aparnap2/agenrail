@@ -67,6 +67,8 @@ func BindGateway(deps GatewayDeps) http.Handler {
 	mux.HandleFunc("POST /api/agenrail/v1/approvals/{id}/reject", h.reject)
 	mux.HandleFunc("POST /api/agenrail/v1/approvals/{id}/dispatch", h.dispatchApproval)
 	mux.HandleFunc("GET /api/agenrail/v1/runs", h.listRuns)
+	mux.HandleFunc("GET /api/agenrail/v1/steps/{id}", h.getStep)
+	mux.HandleFunc("GET /api/agenrail/v1/steps/{id}/audit", h.stepAudit)
 	mux.HandleFunc("GET /api/agenrail/v1/clients/{id}/spend", h.spendSummary)
 	mux.HandleFunc("POST /api/agenrail/v1/clients/{id}/documents", h.uploadDocument)
 	mux.HandleFunc("GET /api/agenrail/v1/clients/{id}/documents", h.listDocuments)
@@ -524,6 +526,40 @@ func (h *gatewayHandler) listRuns(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"steps": all})
+}
+
+func (h *gatewayHandler) getStep(w http.ResponseWriter, r *http.Request) {
+	if !h.requireOwner(w, r) {
+		return
+	}
+	clientID := r.URL.Query().Get("client_id")
+	if clientID == "" {
+		writeErr(w, http.StatusBadRequest, "client_id_required")
+		return
+	}
+	step, err := h.deps.Gateway.GetStep(r.Context(), clientID, r.PathValue("id"))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "step_not_found")
+		return
+	}
+	writeJSON(w, http.StatusOK, step)
+}
+
+func (h *gatewayHandler) stepAudit(w http.ResponseWriter, r *http.Request) {
+	if !h.requireOwner(w, r) {
+		return
+	}
+	clientID := r.URL.Query().Get("client_id")
+	if clientID == "" {
+		writeErr(w, http.StatusBadRequest, "client_id_required")
+		return
+	}
+	events, err := h.deps.Gateway.Exec.AuditEvents(r.Context(), clientID, r.PathValue("id"))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "step_not_found")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"audit": events})
 }
 
 func (h *gatewayHandler) spendSummary(w http.ResponseWriter, r *http.Request) {

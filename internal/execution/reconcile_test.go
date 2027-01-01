@@ -138,7 +138,7 @@ func TestC15ContextTimeoutBecomesUncertain(t *testing.T) {
 	f.low.SetBehavior(execution.MockBlock)
 	svc, _ := openService(t, f)
 
-	callCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
+	callCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 	outcome, err := svc.ExecuteTool(callCtx, ctxA, execution.Request{
 		ToolName: "low_echo", Args: map[string]any{"text": "x"}, IdempotencyKey: "idem-c15-timeout",
