@@ -1,0 +1,10 @@
+Captured: 2027-01-01T04:35:10Z
+Host: Linux 7.0.0-44-generic x86_64
+Repository: /home/aparna/Desktop/agenrail
+Commit: 95cdcb63e34b3951c7687c1153501592c46f7bc9
+Branch: feat/gate2b-adk-session-recovery
+Go version: go version go1.27.5 linux/amd64
+GOOS: linux
+GOARCH: amd64
+CGO_ENABLED: 1
+GOTOOLCHAIN: auto
