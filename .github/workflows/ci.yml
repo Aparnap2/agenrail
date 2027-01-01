@@ -44,6 +44,9 @@ jobs:
       - name: Type-check Svelte
         run: pnpm run check
 
+      - name: Unit tests
+        run: pnpm run test
+
       - name: Build production bundle
         run: pnpm run build
 
