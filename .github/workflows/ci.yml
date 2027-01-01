@@ -57,6 +57,10 @@ jobs:
   go:
     name: Go quality gates
     runs-on: ubuntu-latest
+    env:
+      # Cap test-binary parallelism: ncruces WASM suites OOM-flake on
+      # small runners when many packages run simultaneously.
+      GOMAXPROCS: "2"
     steps:
       - uses: actions/checkout@v4
 
