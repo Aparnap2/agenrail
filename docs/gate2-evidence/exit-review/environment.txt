@@ -1,0 +1,10 @@
+Captured: 2027-01-01T04:54:40Z
+Host: Linux 7.0.0-44-generic x86_64
+Repository: /home/aparna/Desktop/agenrail
+Commit: 446483ecb07e40651a05e0ed99e0ab7e2741a604
+Branch: docs/gate2-exit-review
+Go version: go version go1.27.5 linux/amd64
+GOOS: linux
+GOARCH: amd64
+CGO_ENABLED: 1
+GOTOOLCHAIN: auto

@@ -1,7 +1,7 @@
 # Implementation plan (Phase 0 output, post-review)
 
 _Date: 2026-12-31_  
-_Status: Evidence-level review completed and amendments folded into docs/ADRs. Repository split and Go upgrade executed. **Gate 1 (application bootstrap) is complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`.** Gate 2 architecture-critical integration has a plan only ([gate2-execution-plan.md](gate2-execution-plan.md)) and has **not started**; Gate 3 remains blocked until Gate 2 proofs pass and Gate 2 is explicitly authorized._
+_Status: Evidence-level review completed and amendments folded into docs/ADRs. Repository split and Go upgrade executed. **Gate 1 (application bootstrap) is complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`.** Gate 2 architecture-critical integration is **implemented (G2-1–G2-5) on stacked branches pending merge** ([gate2-execution-plan.md](gate2-execution-plan.md), evidence in [gate2-evidence/README.md](gate2-evidence/README.md)); Gate 3 remains blocked until human review/merge and explicit authorization._
 
 Source of truth for scope and acceptance remains `PRD.md` and `CODING_AGENT_PROMPT.md`. Launch-kit `docs/IMPLEMENTATION_PLAN.md` holds the long-range slice summary; this file records the validated technical plan, the three revised gates, and the current Gate 1 work.
 
@@ -78,7 +78,7 @@ Original scope list:
 
 ### Gate 2 — Architecture-critical integration (required before gateway)
 
-_Execution plan only: see [Gate 2 execution plan](gate2-execution-plan.md) for isolated test tasks, missing-test inventory, evidence requirements, and exit criteria. Gate 2 implementation has not started._
+_Implemented on stacked branches pending merge (PRs #3–#6 + exit review): see [Gate 2 execution plan](gate2-execution-plan.md) and the [evidence index](gate2-evidence/README.md). All A/B/C/D criteria passed; ADR-0002/0003/0004 finalized._
 
 Required before any gateway/security-sensitive product implementation:
 

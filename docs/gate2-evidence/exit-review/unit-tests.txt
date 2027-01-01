@@ -1,0 +1,13 @@
+ok  	github.com/Aparnap2/agenrail/cmd/agenrail	0.014s
+ok  	github.com/Aparnap2/agenrail/internal/app	0.315s
+ok  	github.com/Aparnap2/agenrail/internal/config	0.006s
+ok  	github.com/Aparnap2/agenrail/internal/execution	2.149s
+?   	github.com/Aparnap2/agenrail/internal/httpapi	[no test files]
+ok  	github.com/Aparnap2/agenrail/internal/migrations	0.070s
+ok  	github.com/Aparnap2/agenrail/internal/security	0.550s
+ok  	github.com/Aparnap2/agenrail/internal/sessions	0.756s
+ok  	github.com/Aparnap2/agenrail/internal/vectors	0.003s
+ok  	github.com/Aparnap2/agenrail/internal/vectors/gate2	4.066s
+ok  	github.com/Aparnap2/agenrail/internal/vectors/sqlitevec	1.420s
+ok  	github.com/Aparnap2/agenrail/internal/version	0.003s
+?   	github.com/Aparnap2/agenrail/web	[no test files]

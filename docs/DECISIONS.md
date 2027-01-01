@@ -75,7 +75,15 @@ This file records decisions already established by the product specification. Im
 - **Evidence:** Local Go 1.27.5 gates pass (format, vet, unit, race, verify, dependency guard, five CGO-free cross-builds); binary smoke confirmed health/version/SPA, 404 for admin/installer/default API, `data.db`/`auxiliary.db` creation, restart persistence, and exit code 0 on SIGTERM.
 - **Closure:** Gate 1 merged as PR #1 (`c975e9f`) and tagged `v0.1.0-gate1`; the G2-1 SQLite/vector matrix is implemented on `feat/gate2a-sqlite-vector-matrix` (pending merge); later Gate 2 tasks are pending.
 
+## Gate 2 implementation record (2026-12-31, pending merge review)
+
+- **G2-1 (PR #3):** matrix A01–A15 passed; same-DB ncruces approved eligible (ADR-0002). Production `internal/app` driver unchanged.
+- **G2-2 (PR #4):** `internal/sessions` factory + recovery/retention B01–B10 passed (ADR-0003).
+- **G2-3 (PR #5):** POC 3 `internal/execution` prototype C01–C15 passed incl. SIGKILL crash matrix and `uncertain` reconciliation (ADR-0004). No exactly-once external claim.
+- **G2-4 (PR #6):** adversarial tenant proof D01–D14 passed (tokens hash-only, repository-level isolation, vector injection, bootstrap/hooks, loopback ADK Web).
+- **G2-5 (exit review):** evidence index + final capture; all 11 exit criteria met. Gate 3 blocked until human review/merge and explicit authorization. Known wiring caveat: modernc vs glebarez `sqlite` driver-name collision — Gate 3 must build PocketBase with `no_default_driver` + ncruces before linking glebarez packages.
+
 ## Still open
 
 - **Embedding provider abstraction / offline behavior:** design during Gate 2/Gate 3 planning.
-- **ADK Web local-only launcher:** not yet verified; needed before Slice 5 completion.
+- **ADK Web production launcher:** loopback addressing + production absence proven in G2-4 (D11); a production local-only launcher remains Gate 3 work.

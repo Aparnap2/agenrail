@@ -1,7 +1,7 @@
 # Architecture validation — Phase 0
 
 _Date: 2026-12-31_  
-_Status: Evidence-level review completed; amendments folded into ADRs/plan; repository split and Go upgrade executed. **Gate 1 bootstrap is complete, merged as PR #1, and tagged `v0.1.0-gate1` (`c975e9f`).** G2-1 through G2-4 (incl. POC 3) are implemented on stacked branches `feat/gate2a-sqlite-vector-matrix` → `feat/gate2b-adk-session-recovery` → `feat/gate2c-poc3-execution-approvals` → `feat/gate2d-tenant-security-proof` (all pending merge); its isolated test-task plan is [gate2-execution-plan.md](gate2-execution-plan.md). Gate 3 remains blocked by the G2-5 exit review._
+_Status: Evidence-level review completed; amendments folded into ADRs/plan; repository split and Go upgrade executed. **Gate 1 bootstrap is complete, merged as PR #1, and tagged `v0.1.0-gate1` (`c975e9f`).** Gate 2 (G2-1–G2-5 incl. POC 3) is implemented on stacked branches `feat/gate2a-sqlite-vector-matrix` → `feat/gate2b-adk-session-recovery` → `feat/gate2c-poc3-execution-approvals` → `feat/gate2d-tenant-security-proof` → `docs/gate2-exit-review` (all pending merge); evidence indexed in [gate2-evidence/README.md](gate2-evidence/README.md). Gate 3 remains blocked until human review/merge and explicit authorization (see exit review §6)._
 
 This document records what was actually verified in Phase 0 against pinned module source and executable spikes, plus the corrections required by the evidence-level review. Spike source, module files, commands, outputs, and environment are preserved under [`phase0-evidence/`](phase0-evidence/README.md).
 
@@ -135,6 +135,8 @@ Evidence: [`phase0-evidence/outputs/cross-compile.txt`](phase0-evidence/outputs/
 
 ## 5. Gate 2 proof of concept / compatibility matrix (required before production selection)
 
+**Results (2026-12-31, pending merge review): every matrix below passed** — A01–A15 ([sqlite-vector evidence](gate2-evidence/sqlite-vector/summary.md)), B01–B10 ([adk-sessions evidence](gate2-evidence/adk-sessions/summary.md)), C01–C15 ([poc3 evidence](gate2-evidence/poc3/summary.md)), D01–D14 ([tenant-security evidence](gate2-evidence/tenant-security/summary.md)). Full index: [gate2-evidence/README.md](gate2-evidence/README.md). Non-native runtime execution remains compile-only (Windows path handling unit-tested only).
+
 ### 5.1 ncruces connection-pool matrix (ADR-0002 release gate)
 
 All tests must run against the exact driver configuration intended to ship. **Any failure selects the default driver + separate `vectors.db` fallback.**
@@ -212,10 +214,10 @@ The `ncruces` compatibility result is unusually version-sensitive; do not upgrad
 ## 7. Revised implementation gates
 
 - **Gate 1 — Application bootstrap (complete, merged as PR #1, tagged `v0.1.0-gate1`):** Go module + pins, PocketBase embed with default SQLite driver, health/version endpoints, initial migration, embedded Svelte placeholder, no PocketBase installer/admin UI, CI (vet/test/race/cross-build and frontend checks). No real secret handling or provider execution.
-- **Gate 2 — Architecture-critical integration (G2-1–G2-4 implemented on stacked branches, pending merge — see [gate2-evidence/README.md](gate2-evidence/README.md); G2-5 exit review remains before any Gate 3 authorization).**
+- **Gate 2 — Architecture-critical integration (complete, pending merge — all A/B/C/D criteria passed; see [gate2-evidence/README.md](gate2-evidence/README.md) and the [exit review](gate2-evidence/exit-review/summary.md)).**
 - **Gate 3 — Security-sensitive product implementation (after Gate 2):** secret vault/envelope encryption integration, client tokens/tenant isolation, connector registry, gateway/policy, approvals, spend reservation/reconciliation, real providers. Isolated encryption primitives and unit tests may be developed independently but must not integrate real credentials/provider execution before Gate 2.
 
 ## 8. Open decisions after review
 
 - **Embedding provider abstraction / offline behavior:** still open for design.
-- **ADK Web local-only launcher:** not yet verified.
+- **ADK Web production launcher:** loopback addressing and production absence proven in G2-4 (D11); production wiring remains Gate 3.
