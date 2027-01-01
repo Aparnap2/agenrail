@@ -1,0 +1,8 @@
+Go version: go version go1.27.5 linux/amd64
+All builds use CGO_ENABLED=0. Compilation only; non-native runtime not executed.
+
+linux/amd64: PASS (79264763 bytes)
+linux/arm64: PASS (75360251 bytes)
+darwin/amd64: PASS (80775504 bytes)
+darwin/arm64: PASS (77519090 bytes)
+windows/amd64: PASS (79757312 bytes)

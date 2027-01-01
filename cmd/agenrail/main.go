@@ -37,6 +37,10 @@ func run(args []string, stdout, stderr io.Writer, lookup config.LookupFunc) int 
 			return 2
 		}
 		return runDoctor(stdout, stderr, lookup)
+	case "backup":
+		return runBackup(args[1:], stdout, stderr, lookup)
+	case "restore":
+		return runRestore(args[1:], stdout, stderr, lookup)
 	case "dev-agent":
 		return runDevAgent(args[1:], stdout, stderr, lookup)
 	case "version":
@@ -95,6 +99,8 @@ Usage:
   agenrail serve     Start the self-hosted application
   agenrail doctor    Check data directory, key files, and configuration
   agenrail dev-agent Start local-only ADK Web (loopback; dev only)
+  agenrail backup    Snapshot data directory (--dest dir-or-zip.zip)
+  agenrail restore   Restore a backup (--from dir --to new-dir)
   agenrail version   Print version and dependency metadata
   agenrail help      Show this help
 

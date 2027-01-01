@@ -7,10 +7,11 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -tags no_default_driver -trimpath -ldflags="-s -w" -o /out/agenrail ./cmd/agenrail
+RUN CGO_ENABLED=0 go build -tags no_default_driver -trimpath -ldflags="-s -w" -o /out/agenrail ./cmd/agenrail && mkdir -p /data && touch /data/.keep
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/agenrail /agenrail
+COPY --from=build --chown=65534:65534 /data /data
 VOLUME ["/data"]
 ENV AGENRAIL_DATA_DIR=/data
 ENV AGENRAIL_LISTEN_ADDR=0.0.0.0:8090

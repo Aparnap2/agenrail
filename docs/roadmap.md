@@ -5,10 +5,10 @@ This roadmap is a planning baseline. A feature is complete only when implementat
 | Gate | Scope | Status |
 |---|---|---|
 | Gate 1 | Application bootstrap | **Complete** — merged as PR #1, tagged `v0.1.0-gate1` (`c975e9f`) |
-| Gate 2 | Architecture proof | **Complete, pending merge review** — G2-1–G2-5 implemented on stacked PRs #3–#6 + exit review ([evidence index](gate2-evidence/README.md)) |
-| Gate 3 | Secure product core | **Blocked by Gate 2** |
-| Gate 4 | Operator experience | Pending |
-| Gate 5 | Production readiness and release | Pending |
+| Gate 2 | Architecture proof | **Complete** — merged via PRs #3–#8 (`c975e9f`→`b34e285`); evidence in [gate2-evidence/README.md](gate2-evidence/README.md) |
+| Gate 3 | Secure product core | **Complete** — merged as PR #9 (`c69fcd3`); evidence in [gate3-evidence/secure-core/summary.md](gate3-evidence/secure-core/summary.md) |
+| Gate 4 | Operator experience | **Complete** — merged as PR #10 (`9a3e925`); evidence in [gate4-evidence/operator-experience/summary.md](gate4-evidence/operator-experience/summary.md) |
+| Gate 5 | Production readiness and release | **Implemented on this branch, pending merge** — backup/restore, export/purge, health jobs, Docker + release pipeline; evidence in [gate5-evidence/release-readiness/summary.md](gate5-evidence/release-readiness/summary.md) |
 
 Do not start secret handling, provider integrations, or production gateway execution until Gate 2 proves the architecture-critical paths.
 
