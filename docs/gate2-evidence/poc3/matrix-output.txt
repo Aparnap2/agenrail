@@ -1,0 +1,133 @@
+=== RUN   TestC04ConcurrentDispatchAtMostOnce
+--- PASS: TestC04ConcurrentDispatchAtMostOnce (0.57s)
+=== RUN   TestC04ApproveVsRejectRaceSingleDecision
+--- PASS: TestC04ApproveVsRejectRaceSingleDecision (0.28s)
+=== RUN   TestC08NoTransactionHeldDuringProviderCall
+--- PASS: TestC08NoTransactionHeldDuringProviderCall (0.03s)
+=== RUN   TestC14StateMachineInvariants
+--- PASS: TestC14StateMachineInvariants (0.06s)
+=== RUN   TestPoC3CrashHelperProcess
+    crash_helper_test.go:27: poc3 crash helper process only
+--- SKIP: TestPoC3CrashHelperProcess (0.00s)
+=== RUN   TestC09CrashFaultMatrix
+=== RUN   TestC09CrashFaultMatrix/crash_after_pending_persisted_before_approval
+=== RUN   TestC09CrashFaultMatrix/crash_after_approval_before_claim
+=== RUN   TestC09CrashFaultMatrix/crash_after_claim_before_provider
+=== RUN   TestC09CrashFaultMatrix/crash_after_provider_success_before_recording
+=== RUN   TestC09CrashFaultMatrix/crash_after_ambiguous_provider_response_before_recording
+=== RUN   TestC09CrashFaultMatrix/crash_after_recording_before_delivery_replays_stored_result
+--- PASS: TestC09CrashFaultMatrix (0.21s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_pending_persisted_before_approval (0.03s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_approval_before_claim (0.03s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_claim_before_provider (0.04s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_provider_success_before_recording (0.04s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_ambiguous_provider_response_before_recording (0.03s)
+    --- PASS: TestC09CrashFaultMatrix/crash_after_recording_before_delivery_replays_stored_result (0.04s)
+=== RUN   TestC09SIGKILLPendingApprovalSurvives
+--- PASS: TestC09SIGKILLPendingApprovalSurvives (0.05s)
+=== RUN   TestC05CanonicalizeDeterminism
+=== RUN   TestC05CanonicalizeDeterminism/key_order
+=== RUN   TestC05CanonicalizeDeterminism/int_vs_float
+=== RUN   TestC05CanonicalizeDeterminism/json_numbers
+=== RUN   TestC05CanonicalizeDeterminism/null_vs_absent
+=== RUN   TestC05CanonicalizeDeterminism/nested_reorder
+=== RUN   TestC05CanonicalizeDeterminism/unicode_stable
+=== RUN   TestC05CanonicalizeDeterminism/array_order
+=== RUN   TestC05CanonicalizeDeterminism/value_change
+=== RUN   TestC05CanonicalizeDeterminism/present_vs_absent
+=== RUN   TestC05CanonicalizeDeterminism/unicode_bytes
+=== RUN   TestC05CanonicalizeDeterminism/string_vs_number
+--- PASS: TestC05CanonicalizeDeterminism (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/key_order (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/int_vs_float (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/json_numbers (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/null_vs_absent (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/nested_reorder (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/unicode_stable (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/array_order (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/value_change (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/present_vs_absent (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/unicode_bytes (0.00s)
+    --- PASS: TestC05CanonicalizeDeterminism/string_vs_number (0.00s)
+=== RUN   TestC05DigestCoversAllExecutionFields
+=== RUN   TestC05DigestCoversAllExecutionFields/args
+=== RUN   TestC05DigestCoversAllExecutionFields/secret_slot
+=== RUN   TestC05DigestCoversAllExecutionFields/exec_params
+=== RUN   TestC05DigestCoversAllExecutionFields/tool_version
+=== RUN   TestC05DigestCoversAllExecutionFields/secret_ver
+=== RUN   TestC05DigestCoversAllExecutionFields/policy_ver
+=== RUN   TestC05DigestCoversAllExecutionFields/tenant
+=== RUN   TestC05DigestCoversAllExecutionFields/tool_name
+=== RUN   TestC05DigestCoversAllExecutionFields/connector
+--- PASS: TestC05DigestCoversAllExecutionFields (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/args (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/secret_slot (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/exec_params (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/tool_version (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/secret_ver (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/policy_ver (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/tenant (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/tool_name (0.00s)
+    --- PASS: TestC05DigestCoversAllExecutionFields/connector (0.00s)
+=== RUN   TestC06MutationAfterApprovalInvalidates
+=== RUN   TestC06MutationAfterApprovalInvalidates/args_tampered_in_ledger
+=== RUN   TestC06MutationAfterApprovalInvalidates/tool_version_bumped
+=== RUN   TestC06MutationAfterApprovalInvalidates/policy_version_bumped
+=== RUN   TestC06MutationAfterApprovalInvalidates/secret_version_bumped
+=== RUN   TestC06MutationAfterApprovalInvalidates/exec_params_changed
+--- PASS: TestC06MutationAfterApprovalInvalidates (0.15s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/args_tampered_in_ledger (0.03s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/tool_version_bumped (0.03s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/policy_version_bumped (0.03s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/secret_version_bumped (0.03s)
+    --- PASS: TestC06MutationAfterApprovalInvalidates/exec_params_changed (0.03s)
+=== RUN   TestC01ADKToolExecutesOnceUnderServerTenant
+--- PASS: TestC01ADKToolExecutesOnceUnderServerTenant (0.05s)
+=== RUN   TestC02SensitiveCreatesDurablePendingApproval
+--- PASS: TestC02SensitiveCreatesDurablePendingApproval (0.03s)
+=== RUN   TestC03ApproveRejectExpirePaths
+=== RUN   TestC03ApproveRejectExpirePaths/approve_then_dispatch_once
+=== RUN   TestC03ApproveRejectExpirePaths/reject_never_dispatches
+=== RUN   TestC03ApproveRejectExpirePaths/expired_approval_never_dispatches
+--- PASS: TestC03ApproveRejectExpirePaths (0.08s)
+    --- PASS: TestC03ApproveRejectExpirePaths/approve_then_dispatch_once (0.03s)
+    --- PASS: TestC03ApproveRejectExpirePaths/reject_never_dispatches (0.03s)
+    --- PASS: TestC03ApproveRejectExpirePaths/expired_approval_never_dispatches (0.03s)
+=== RUN   TestC11ExternalHandlerParity
+--- PASS: TestC11ExternalHandlerParity (0.04s)
+=== RUN   TestC12LedgerAuthorityOverADKEvents
+--- PASS: TestC12LedgerAuthorityOverADKEvents (0.05s)
+=== RUN   TestC13SanitizedSurfaces
+=== RUN   TestC13SanitizedSurfaces/request_with_sentinel_rejected_cleanly
+=== RUN   TestC13SanitizedSurfaces/leaky_provider_result_and_error_are_redacted
+--- PASS: TestC13SanitizedSurfaces (0.05s)
+    --- PASS: TestC13SanitizedSurfaces/request_with_sentinel_rejected_cleanly (0.02s)
+    --- PASS: TestC13SanitizedSurfaces/leaky_provider_result_and_error_are_redacted (0.03s)
+=== RUN   TestC10AmbiguousTimeoutReconcilesWithoutDuplicate
+--- PASS: TestC10AmbiguousTimeoutReconcilesWithoutDuplicate (0.03s)
+=== RUN   TestC10UnknownOutcomeStaysUncertainThenSameKeyRedispatchDedupes
+--- PASS: TestC10UnknownOutcomeStaysUncertainThenSameKeyRedispatchDedupes (0.04s)
+=== RUN   TestC15DeterministicErrorBecomesFailedSanitized
+--- PASS: TestC15DeterministicErrorBecomesFailedSanitized (0.03s)
+=== RUN   TestC15ContextTimeoutBecomesUncertain
+--- PASS: TestC15ContextTimeoutBecomesUncertain (0.12s)
+=== RUN   TestC07PreDispatchRevalidationBlocks
+=== RUN   TestC07PreDispatchRevalidationBlocks/policy_flips_to_deny
+=== RUN   TestC07PreDispatchRevalidationBlocks/budget_exhausted
+=== RUN   TestC07PreDispatchRevalidationBlocks/secret_revoked
+=== RUN   TestC07PreDispatchRevalidationBlocks/tool_deregistered
+=== RUN   TestC07PreDispatchRevalidationBlocks/wrong_tenant_actor
+=== RUN   TestC07PreDispatchRevalidationBlocks/empty_tenant_context
+=== RUN   TestC07PreDispatchRevalidationBlocks/approval_expired_before_dispatch
+=== RUN   TestC07PreDispatchRevalidationBlocks/schema_requires_new_arg
+--- PASS: TestC07PreDispatchRevalidationBlocks (0.20s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/policy_flips_to_deny (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/budget_exhausted (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/secret_revoked (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/tool_deregistered (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/wrong_tenant_actor (0.03s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/empty_tenant_context (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/approval_expired_before_dispatch (0.02s)
+    --- PASS: TestC07PreDispatchRevalidationBlocks/schema_requires_new_arg (0.02s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/execution	2.099s
