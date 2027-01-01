@@ -10,7 +10,7 @@
 
 Agenrail is a self-hosted control plane for operating AI agents across client deployments.
 
-> **Current baseline:** Gate 1 application bootstrap is complete and tagged `v0.1.0-gate1`. Gate 2 architecture proof has an execution plan only and has not started.
+> **Current baseline:** Gate 1 application bootstrap is complete and tagged `v0.1.0-gate1`. Gate 2 G2-1 (SQLite/vector matrix) is implemented on `feat/gate2a-sqlite-vector-matrix` (pending merge); later Gate 2 tasks are pending.
 
 ## Start here
 
@@ -26,6 +26,7 @@ Agenrail is a self-hosted control plane for operating AI agents across client de
 - [Architecture validation and Gate 2 matrix](architecture-validation.md)
 - [Implementation plan](implementation-plan.md)
 - [Gate 2 execution plan](gate2-execution-plan.md)
+- [Testing strategy](testing-strategy.md)
 - [Phase 0 spike evidence](phase0-evidence/README.md)
 - [Execution TODO](../TODO.md)
 

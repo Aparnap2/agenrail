@@ -1,0 +1,85 @@
+=== RUN   TestA13FileURIForOS
+=== RUN   TestA13FileURIForOS/unix_absolute
+=== RUN   TestA13FileURIForOS/unix_relative
+=== RUN   TestA13FileURIForOS/unix_special_characters
+=== RUN   TestA13FileURIForOS/unix_unicode
+=== RUN   TestA13FileURIForOS/windows_drive_with_backslashes_and_special_characters
+=== RUN   TestA13FileURIForOS/windows_drive_with_forward_slashes
+=== RUN   TestA13FileURIForOS/windows_relative
+=== RUN   TestA13FileURIForOS/windows_UNC_backslashes
+=== RUN   TestA13FileURIForOS/windows_UNC_forward_slashes
+--- PASS: TestA13FileURIForOS (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_absolute (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_relative (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_special_characters (0.00s)
+    --- PASS: TestA13FileURIForOS/unix_unicode (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_drive_with_backslashes_and_special_characters (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_drive_with_forward_slashes (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_relative (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_UNC_backslashes (0.00s)
+    --- PASS: TestA13FileURIForOS/windows_UNC_forward_slashes (0.00s)
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/empty
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/nul_byte
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_drive_relative
+=== RUN   TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_incomplete_UNC
+--- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/empty (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/nul_byte (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_drive_relative (0.00s)
+    --- PASS: TestA13FileURIRejectsUnsafeOrUnsupportedPaths/windows_incomplete_UNC (0.00s)
+=== RUN   TestA13FileDSNEncodesPragmasInOrder
+--- PASS: TestA13FileDSNEncodesPragmasInOrder (0.00s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors	0.002s
+=== RUN   TestStoreUpsertSearchDeleteAndTenantIsolation
+--- PASS: TestStoreUpsertSearchDeleteAndTenantIsolation (0.99s)
+=== RUN   TestStoreValidation
+--- PASS: TestStoreValidation (0.01s)
+=== RUN   TestA13OpenSpecialCharacterPath
+--- PASS: TestA13OpenSpecialCharacterPath (0.01s)
+=== RUN   TestA13OpenRelativeSpecialCharacterPath
+--- PASS: TestA13OpenRelativeSpecialCharacterPath (0.01s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors/sqlitevec	1.019s
+=== RUN   TestCrashHelperProcess
+    crash_helper_test.go:32: crash helper process only
+--- SKIP: TestCrashHelperProcess (0.00s)
+=== RUN   TestA12CrashRecoverySIGKILLDuringWrites
+--- PASS: TestA12CrashRecoverySIGKILLDuringWrites (2.05s)
+=== RUN   TestA11PocketBaseAuthFlowsWithNcruces
+--- PASS: TestA11PocketBaseAuthFlowsWithNcruces (0.33s)
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/data-concurrent
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/data-nonconcurrent
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/aux-concurrent
+=== RUN   TestA06PerConnectionPragmasOnBothDatabases/aux-nonconcurrent
+--- PASS: TestA06PerConnectionPragmasOnBothDatabases (0.05s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/data-concurrent (0.00s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/data-nonconcurrent (0.00s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/aux-concurrent (0.00s)
+    --- PASS: TestA06PerConnectionPragmasOnBothDatabases/aux-nonconcurrent (0.00s)
+=== RUN   TestA10PocketBaseRealtimeSSEUnderConcurrentWriteLoad
+--- PASS: TestA10PocketBaseRealtimeSSEUnderConcurrentWriteLoad (0.16s)
+=== RUN   TestA07RestartReopenPreservesVectorAndPocketBaseData
+--- PASS: TestA07RestartReopenPreservesVectorAndPocketBaseData (0.05s)
+=== RUN   TestA08BackupRestoreIntoFreshDataDir
+--- PASS: TestA08BackupRestoreIntoFreshDataDir (0.07s)
+=== RUN   TestA09MigrationRollbackReapplyWithVectorData
+--- PASS: TestA09MigrationRollbackReapplyWithVectorData (0.05s)
+=== RUN   TestA01PooledConnectionsExposeVectorModule
+=== RUN   TestA01PooledConnectionsExposeVectorModule/data-concurrent
+=== RUN   TestA01PooledConnectionsExposeVectorModule/aux-concurrent
+--- PASS: TestA01PooledConnectionsExposeVectorModule (0.13s)
+    --- PASS: TestA01PooledConnectionsExposeVectorModule/data-concurrent (0.03s)
+    --- PASS: TestA01PooledConnectionsExposeVectorModule/aux-concurrent (0.03s)
+=== RUN   TestA02CreateVectorTableOnOneConnectionQueryFromAnother
+--- PASS: TestA02CreateVectorTableOnOneConnectionQueryFromAnother (0.05s)
+=== RUN   TestA03ConcurrentVectorInsertsAcrossPooledConnections
+--- PASS: TestA03ConcurrentVectorInsertsAcrossPooledConnections (0.14s)
+=== RUN   TestA04ConcurrentTenantFilteredKNN
+--- PASS: TestA04ConcurrentTenantFilteredKNN (0.06s)
+=== RUN   TestA05PoolChurnRetainsVectorModuleAndPragmas
+--- PASS: TestA05PoolChurnRetainsVectorModuleAndPragmas (0.40s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/vectors/gate2	3.551s

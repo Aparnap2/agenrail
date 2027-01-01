@@ -34,7 +34,7 @@ This file records decisions already established by the product specification. Im
 
 ## D-006 — PocketBase's default SQLite driver is the reliability baseline
 
-**Decision:** Keep the default pure-Go driver unless the full ncruces/sqlite-vec compatibility matrix passes (ADR-0002). A separate local `vectors.db` behind `VectorStore` is the fallback.
+**Decision:** Keep the default pure-Go driver until production wiring is approved; the G2-1 matrix approved same-DB ncruces + sqlite-vec as eligible for production (ADR-0002). A separate local `vectors.db` behind `VectorStore` remains the fallback if that path is not adopted.
 
 **Reason:** Preserve reliable PocketBase migrations, WAL behavior, backups, and portability rather than forcing a single-file design prematurely.
 
@@ -59,7 +59,7 @@ This file records decisions already established by the product specification. Im
 ## Resolved Phase 0 decisions (reviewed 2026-12-31)
 
 - **Dependencies/toolchain (ADR-0001, accepted with conditions):** Go `>= 1.27.3` with baseline/CI/release `1.27.5` (`go 1.27.3` + `toolchain go1.27.5`), PocketBase `v0.40.6`, ADK Go `v2.11.0`, and — only for the Gate 2 vector experiment/path — ncruces `v0.19.0` exact + sqlite-vec bindings `v0.1.7-alpha.2`; ADK sessions via `glebarez/sqlite v1.11.0` + `gorm.io/gorm v1.31.2`. CI asserts resolved ncruces version when sqlite-vec is in the graph; exact `go.sum` committed; compatibility test required before any upgrades.
-- **SQLite/vector driver (ADR-0002, experimental only):** Default PocketBase driver remains production baseline. Same-DB ncruces requires the full Gate 2 connection-pool/PRAGMA/realtime/auth/restore/crash/URI/Windows/rollback matrix; failure selects separate `vectors.db` behind `VectorStore`.
+- **SQLite/vector driver (ADR-0002, accepted):** Same-DB ncruces (`v0.19.0`) + sqlite-vec (`v0.1.7-alpha.2`) is approved as eligible for production after the full G2-1 connection-pool/PRAGMA/realtime/auth/restore/crash/URI/Windows/rollback matrix; default production driver wiring remains unchanged until later approval.
 - **ADK sessions (ADR-0003, accepted with conditions):** `session/database` over a separate `adk_sessions.db` via a factory/interface; `agent_runs`/`tool_steps` remain operational source of truth; recovery contract and retention/cleanup tests required in Gate 2. Persistence across reopen is not run recovery.
 - **Approvals (ADR-0004, accepted with conditions):** Agenrail DB is authoritative; full execution state machine incl. `uncertain`; canonical digest; idempotency key; atomic claim; revalidation; POC 3 required before Gateway.
 - **CLI/config naming and repo split (ADR-0005, executed):** Repo split completed; naming standardized; no `AGENCY_*` aliases in Gate 1.
@@ -73,11 +73,9 @@ This file records decisions already established by the product specification. Im
 - **Migration:** `1767225600_create_agenrail_meta.go` creates `agenrail_meta` via PocketBase app migrations; tests prove clean apply, no rerun on restart, rollback, and reapply.
 - **Embedded UI:** Svelte 5 + Vite 8 placeholder; committed `web/dist` embedded with `//go:embed all:dist`; clean-checkout Go build requires no Node. Frontend `svelte-check` + build + committed-diff check run in CI.
 - **Evidence:** Local Go 1.27.5 gates pass (format, vet, unit, race, verify, dependency guard, five CGO-free cross-builds); binary smoke confirmed health/version/SPA, 404 for admin/installer/default API, `data.db`/`auxiliary.db` creation, restart persistence, and exit code 0 on SIGTERM.
-- **Closure:** Gate 1 merged as PR #1 (`c975e9f`) and tagged `v0.1.0-gate1`; Gate 2 execution plan prepared at [gate2-execution-plan.md](gate2-execution-plan.md). Gate 2 implementation is not started.
+- **Closure:** Gate 1 merged as PR #1 (`c975e9f`) and tagged `v0.1.0-gate1`; the G2-1 SQLite/vector matrix is implemented on `feat/gate2a-sqlite-vector-matrix` (pending merge); later Gate 2 tasks are pending.
 
 ## Still open
 
-- **ADR-0002 production driver selection:** pending Gate 2 matrix; fallback is default driver + separate `vectors.db`.
 - **Embedding provider abstraction / offline behavior:** design during Gate 2/Gate 3 planning.
 - **ADK Web local-only launcher:** not yet verified; needed before Slice 5 completion.
-- **Same-DB vs separate-DB benchmark:** recorded in Gate 2 evidence to support the complexity trade-off.
