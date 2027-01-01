@@ -93,7 +93,7 @@ The committed `web/dist/` means a clean checkout needs no Node step:
 git clone https://github.com/Aparnap2/agenrail.git
 cd agenrail
 
-go build -o bin/agenrail ./cmd/agenrail
+go build -tags no_default_driver -o bin/agenrail ./cmd/agenrail
 ./bin/agenrail version
 
 # Start on loopback with an explicit data directory.
@@ -249,7 +249,7 @@ go test -race ./...
 # CGO-free cross-builds
 for target in "linux amd64" "linux arm64" "darwin amd64" "darwin arm64" "windows amd64"; do
   set -- $target
-  CGO_ENABLED=0 GOOS="$1" GOARCH="$2" go build -o "/tmp/agenrail-$1-$2" ./cmd/agenrail
+  CGO_ENABLED=0 GOOS="$1" GOARCH="$2" go build -tags no_default_driver -o "/tmp/agenrail-$1-$2" ./cmd/agenrail
 done
 
 # Frontend placeholder

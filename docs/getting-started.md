@@ -15,7 +15,7 @@
 git clone https://github.com/Aparnap2/agenrail.git
 cd agenrail
 
-go build -o bin/agenrail ./cmd/agenrail
+go build -tags no_default_driver -o bin/agenrail ./cmd/agenrail
 ./bin/agenrail version
 
 AGENRAIL_DATA_DIR=./agenrail_data AGENRAIL_LISTEN_ADDR=127.0.0.1:8090 ./bin/agenrail serve
@@ -68,7 +68,7 @@ go test -race ./...
 
 for target in "linux amd64" "linux arm64" "darwin amd64" "darwin arm64" "windows amd64"; do
   set -- $target
-  CGO_ENABLED=0 GOOS="$1" GOARCH="$2" go build -o "/tmp/agenrail-$1-$2" ./cmd/agenrail
+  CGO_ENABLED=0 GOOS="$1" GOARCH="$2" go build -tags no_default_driver -o "/tmp/agenrail-$1-$2" ./cmd/agenrail
 done
 ```
 

@@ -14,6 +14,7 @@ const (
 	EnvDataDir    = "AGENRAIL_DATA_DIR"
 	EnvListenAddr = "AGENRAIL_LISTEN_ADDR"
 	EnvLogLevel   = "AGENRAIL_LOG_LEVEL"
+	EnvMasterKey  = "AGENRAIL_MASTER_KEY"
 
 	DefaultDataDir    = "./agenrail_data"
 	DefaultListenAddr = "127.0.0.1:8090"
@@ -23,14 +24,15 @@ const (
 // LookupFunc returns the value for an environment variable, or "" when unset.
 type LookupFunc func(key string) string
 
-// Config holds the Gate 1 application configuration.
+// Config holds the application configuration.
 //
-// Secret and backup variables are intentionally not loaded in Gate 1; their
-// slices will add them under the same AGENRAIL_ prefix (ADR-0005).
+// Gate 3 adds AGENRAIL_MASTER_KEY (hex or base64 32-byte KEK). When unset,
+// the vault atomically generates a key file in the data directory.
 type Config struct {
 	DataDir    string
 	ListenAddr string
 	LogLevel   string
+	MasterKey  string
 }
 
 // Load reads configuration through lookup, applies defaults, and validates it.
@@ -43,6 +45,7 @@ func Load(lookup LookupFunc) (Config, error) {
 		DataDir:    strings.TrimSpace(lookup(EnvDataDir)),
 		ListenAddr: strings.TrimSpace(lookup(EnvListenAddr)),
 		LogLevel:   strings.ToLower(strings.TrimSpace(lookup(EnvLogLevel))),
+		MasterKey:  strings.TrimSpace(lookup(EnvMasterKey)),
 	}
 
 	if cfg.DataDir == "" {
