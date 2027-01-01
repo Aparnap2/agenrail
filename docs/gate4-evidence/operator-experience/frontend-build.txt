@@ -1,0 +1,27 @@
+$ vite build
+vite v8.4.6 building client environment for production...
+transforming...
+11:26:24 am [vite-plugin-svelte] src/lib/CommandPalette.svelte:34:2 Elements with the 'dialog' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus
+32:
+33: <div class="palette-overlay" role="presentation" onclick={onClose}>
+34:   <div
+          ^
+35:     class="palette"
+36:     role="dialog"
+11:26:24 am [vite-plugin-svelte] src/lib/CommandPalette.svelte:48:6 Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus
+46:       bind:value={query}
+47:       oninput={() => (activeIndex = 0)}
+48:       autofocus
+                   ^
+49:     />
+50:     <div role="listbox" aria-label="Commands">
+✓ 117 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.55 kB │ gzip:  0.33 kB
+dist/assets/index-DShk8m_2.css   7.70 kB │ gzip:  2.32 kB
+dist/assets/index-iueHd9OW.js   79.65 kB │ gzip: 27.79 kB
+
+✓ built in 458ms
