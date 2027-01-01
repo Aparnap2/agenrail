@@ -1,0 +1,29 @@
+=== RUN   TestB10ConcurrentAccessAndCleanupRace
+--- PASS: TestB10ConcurrentAccessAndCleanupRace (0.10s)
+=== RUN   TestCrashHelperProcess
+    crash_helper_test.go:29: crash helper process only
+--- SKIP: TestCrashHelperProcess (0.00s)
+=== RUN   TestB05CrashDuringExecutionRecovers
+--- PASS: TestB05CrashDuringExecutionRecovers (0.03s)
+=== RUN   TestB02InterruptedRunRecoversExistingSession
+--- PASS: TestB02InterruptedRunRecoversExistingSession (0.02s)
+=== RUN   TestB05ExecutingStateRequiresReconciliation
+--- PASS: TestB05ExecutingStateRequiresReconciliation (0.01s)
+=== RUN   TestB08RetentionCleanupBoundariesAndProtection
+--- PASS: TestB08RetentionCleanupBoundariesAndProtection (0.04s)
+=== RUN   TestB08StaleTerminalLinkRemovedByCleanup
+--- PASS: TestB08StaleTerminalLinkRemovedByCleanup (0.01s)
+=== RUN   TestB07SecretSentinelNeverPersisted
+--- PASS: TestB07SecretSentinelNeverPersisted (0.01s)
+=== RUN   TestB01FakeModelTurnPersistsAcrossReopen
+--- PASS: TestB01FakeModelTurnPersistsAcrossReopen (0.02s)
+=== RUN   TestB03OrphanSessionAndMissingRunDetected
+--- PASS: TestB03OrphanSessionAndMissingRunDetected (0.01s)
+=== RUN   TestB04RunWithoutSessionFailsClosed
+--- PASS: TestB04RunWithoutSessionFailsClosed (0.01s)
+=== RUN   TestB06OpenFailsClosedOnBadDatabase
+--- PASS: TestB06OpenFailsClosedOnBadDatabase (0.00s)
+=== RUN   TestB09BackupRestoreConsistentSnapshot
+--- PASS: TestB09BackupRestoreConsistentSnapshot (0.02s)
+PASS
+ok  	github.com/Aparnap2/agenrail/internal/sessions	0.315s
