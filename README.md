@@ -6,7 +6,7 @@ Agenrail is a self-hosted, open-source operations and security control plane for
 
 **One binary. One operator. Every client kept on its own rail.**
 
-> **Project status: Gate 1 application bootstrap is complete and merged as `v0.1.0-gate1`. Gate 2 architecture-critical integration has a plan only and has not started; Gate 3 security-sensitive product implementation remains blocked by Gate 2.**
+> **Project status: Gates 1–5 implemented. Gate 1 tagged `v0.1.0-gate1`; Gate 2 merged (PRs #3–#8); Gate 3 merged (#9); Gate 4 merged (#10); Gate 5 implemented pending merge. See the roadmap and per-gate evidence indexes.**
 >
 > This build contains the embedded PocketBase runtime, config parsing, health/version endpoints, one initial migration, and an embedded Svelte placeholder. It does **not** contain a secret vault, connectors, gateway, approvals, spend ledger, ADK runtime, or real agent execution. Do not store real client credentials or deploy this build as a production control plane yet.
 

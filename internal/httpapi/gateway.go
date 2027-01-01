@@ -35,6 +35,8 @@ type GatewayDeps struct {
 	AgentRuntime  *agent.Runtime
 	ModelProvider func(ctx context.Context) (model.LLM, error)
 	MasterKeyInfo string // "env" | "file" | "generated" for setup status
+	ExportClient  func(ctx context.Context, clientID string) ([]byte, error)
+	PurgeClient   func(ctx context.Context, clientID string) error
 }
 
 // BindGateway registers owner + agent + intake routes on a std mux.
@@ -70,6 +72,8 @@ func BindGateway(deps GatewayDeps) http.Handler {
 	mux.HandleFunc("GET /api/agenrail/v1/steps/{id}", h.getStep)
 	mux.HandleFunc("GET /api/agenrail/v1/steps/{id}/audit", h.stepAudit)
 	mux.HandleFunc("GET /api/agenrail/v1/clients/{id}/spend", h.spendSummary)
+	mux.HandleFunc("GET /api/agenrail/v1/clients/{id}/export", h.exportClient)
+	mux.HandleFunc("DELETE /api/agenrail/v1/clients/{id}", h.purgeClient)
 	mux.HandleFunc("POST /api/agenrail/v1/clients/{id}/documents", h.uploadDocument)
 	mux.HandleFunc("GET /api/agenrail/v1/clients/{id}/documents", h.listDocuments)
 	mux.HandleFunc("DELETE /api/agenrail/v1/clients/{id}/documents/{fileId}", h.deleteDocument)
@@ -560,6 +564,43 @@ func (h *gatewayHandler) stepAudit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"audit": events})
+}
+
+func (h *gatewayHandler) exportClient(w http.ResponseWriter, r *http.Request) {
+	if !h.requireOwner(w, r) {
+		return
+	}
+	if h.deps.ExportClient == nil {
+		writeErr(w, http.StatusInternalServerError, "export_unavailable")
+		return
+	}
+	data, err := h.deps.ExportClient(r.Context(), r.PathValue("id"))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "client_not_found")
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Disposition", "attachment; filename=agenrail-client-export.json")
+	writeJSON(w, http.StatusOK, json.RawMessage(data))
+}
+
+func (h *gatewayHandler) purgeClient(w http.ResponseWriter, r *http.Request) {
+	if !h.requireOwner(w, r) {
+		return
+	}
+	if r.URL.Query().Get("confirm") != "purge" {
+		writeErr(w, http.StatusBadRequest, "confirm_purge_required")
+		return
+	}
+	if h.deps.PurgeClient == nil {
+		writeErr(w, http.StatusInternalServerError, "purge_unavailable")
+		return
+	}
+	if err := h.deps.PurgeClient(r.Context(), r.PathValue("id")); err != nil {
+		writeErr(w, http.StatusBadRequest, "purge_failed")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"purged": true})
 }
 
 func (h *gatewayHandler) spendSummary(w http.ResponseWriter, r *http.Request) {

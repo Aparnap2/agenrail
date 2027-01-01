@@ -1,6 +1,6 @@
 # Operations guide
 
-> **Current status:** Gate 1 provides `agenrail serve`, `/health` liveness JSON, `/api/agenrail/v1/version`, an embedded placeholder UI, and data under `AGENRAIL_DATA_DIR` (`data.db`, `auxiliary.db`). Backup/restore, key management, and production checks below are planned for later gates; do not deploy with real client credentials yet.
+> **Current status:** Gates 1–5 implemented (pending final merge review for Gate 5). `agenrail serve` provides the operator console + owner/agent APIs; `agenrail doctor`, `agenrail backup`, and `agenrail restore` cover startup checks and disaster recovery. Canonical builds use `-tags no_default_driver` (ADR-0006).
 
 ## Deployment model
 
@@ -21,6 +21,16 @@ The application serves `/health` for liveness and `/api/agenrail/v1/version` for
 
 Startup logs must not reveal secrets or key material.
 
+## Backup and restore (implemented)
+
+Stop-the-world is not required: `agenrail backup --dest <dir-or-zip.zip>` snapshots every SQLite store with `VACUUM INTO` plus the `files/` tree and writes a sha256 `manifest.json`. `.master.key` and `.owner-token` are **always excluded** — back them up separately through your own secure process.
+
+`agenrail restore --from <backup-dir> --to <new-data-dir>` verifies every checksum before copying, refuses non-empty targets and poisoned backups containing key files, and (when `AGENRAIL_MASTER_KEY` is set) verifies the restored vault canary. After restore, copy `.master.key` into the target before first boot; boot fails closed with a clear error if the key is missing or wrong.
+
+## Upgrade
+
+Data directories are forward-compatible across gates: SQLite files are driver-independent (Gate 1 modernc files open under the Gate 3 ncruces wiring), and every store re-runs its idempotent migration on boot. Back up before upgrading and run `agenrail doctor` after.
+
 ## Backup policy
 
 A backup must include the database(s) (including `adk_sessions.db` once present), required file data, schema/migration version, and a manifest describing the backup. The KEK must be backed up separately through a secure process. A backup that omits the KEK may contain encrypted secrets that cannot be recovered.
@@ -37,6 +47,10 @@ The implementation should support:
 ## Restore drill
 
 At least one restore test must be performed before production use and after material storage or migration changes. Confirm that the application starts, owner authentication works, documents are available, and encrypted secrets can be decrypted with the separately stored KEK.
+
+## Client offboarding (implemented)
+
+Owner API: `GET /api/agenrail/v1/clients/{id}/export` downloads the sanitized export (metadata only — no plaintext secrets or token values). `DELETE /api/agenrail/v1/clients/{id}?confirm=purge` revokes tokens/links, deletes vault secrets, knowledge vectors, execution/spend rows, files, and the client row in dependency order, and appends a line to `purge-audit.log` in the data directory. Historical backups are not rewritten by a live purge.
 
 ## Client offboarding
 

@@ -83,6 +83,12 @@ This file records decisions already established by the product specification. Im
 - **G2-4 (PR #6):** adversarial tenant proof D01–D14 passed (tokens hash-only, repository-level isolation, vector injection, bootstrap/hooks, loopback ADK Web).
 - **G2-5 (exit review):** evidence index + final capture; all 11 exit criteria met. Gate 3 blocked until human review/merge and explicit authorization. Known wiring caveat: modernc vs glebarez `sqlite` driver-name collision — Gate 3 must build PocketBase with `no_default_driver` + ncruces before linking glebarez packages.
 
+## Gate 3–5 implementation record (2026-12-31)
+
+- **Gate 3 (PR #9):** vault (envelope encryption, canary-verified KEK), clients/tokens/intake/files, gateway (default-deny policy, spend ledger, SSRF-hardened HTTP connector, loop breaker, heartbeats), ADK runtime adapter, knowledge/RAG — all behind the Gate 2 execution seam on production providers. Production PocketBase runs on same-DB ncruces (ADR-0002); canonical builds use `-tags no_default_driver` (ADR-0006).
+- **Gate 4 (PR #10):** operator UI — Morning Triage, Client Drawer, approvals, run inspector, command palette, intake page, SSE audit stream. No frontend-only authorization.
+- **Gate 5 (this branch):** consistent backup/restore (key excluded, canary-verified), sanitized export + dependency-ordered purge with audit log, maintenance jobs (expiry, stuck-execution reconciliation, retention, heartbeat), Docker image, tagged release pipeline (`scripts/release.sh` + workflow). Known deferred items are recorded in the Gate 3/5 evidence summaries (real provider connectors are code-registered; embedding provider is interface + offline embedder; blueprint JSON import deferred).
+
 ## Still open
 
 - **Embedding provider abstraction / offline behavior:** design during Gate 2/Gate 3 planning.

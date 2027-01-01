@@ -11,7 +11,7 @@ _Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_
 - Gate 1 code exists: `cmd/agenrail` (`serve`, `version`), `internal/{app,config,httpapi,migrations,version}`, embedded Svelte placeholder in `web/` with committed `web/dist/`, dependency guard `scripts/check-dependencies.sh`, and `.github/workflows/ci.yml`.
 - Local Gate 1 gates pass (Go 1.27.5): `go mod verify`, dependency guard, gofmt, vet, tests, race tests, five CGO-free cross-builds, frontend check/build, and binary smoke test (health/version/embedded UI/404 admin/graceful restart persistence).
 - Tools: Go `1.27.5` at `/home/aparna/.local/bin/go` (`GOROOT=/home/aparna/.local/go1.27.5`), Node `v22.20.0`, pnpm `12.11.2`, Docker `29.10.2`, Git `2.43.0`, GNU Make `4.3`.
-- **Gate 2 implemented (G2-1–G2-5), pending stacked-PR merge review.** Same-DB ncruces approved eligible (ADR-0002); ADK recovery (ADR-0003), POC 3 approvals (ADR-0004), and adversarial tenant proof (D01–D14) all passed with evidence. Gate 3 remains blocked pending human review/merge and explicit authorization.
+- **Gates 2–5 implemented and merged (Gate 5 pending merge review).** Gate 2: PRs #3–#8. Gate 3: PR #9. Gate 4: PR #10. Gate 5: this branch. Evidence under `docs/gate2-evidence/`, `docs/gate3-evidence/`, `docs/gate4-evidence/`, `docs/gate5-evidence/`.
 
 > ✅ **Split executed 2026-12-31:** fork renamed `Aparnap2/pocketbase` with local `origin`/`upstream`; separate non-fork product repo `Aparnap2/agenrail`; product workspace `/home/aparna/Desktop/agenrail`; launch kit + Phase 0 docs/evidence copied and pushed. No product code in the fork.
 
@@ -62,7 +62,7 @@ _Generated: 2026-12-31. Source of truth for product scope: `PRD.md` and `CODING_
 
 ## 1. Phase 0 — Architecture and compatibility validation (docs only, wait for review)
 
-> **Status (2026-12-31): validation executed; evidence-level review completed; repo split/Go 1.27.5 upgrade executed; Gate 1 bootstrap complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`. Gate 2 implemented on stacked PRs #3–#6 + exit review (pending merge); Gate 3 blocked pending review/merge and explicit authorization.**
+> **Status (2026-12-31): validation executed; evidence-level review completed; repo split/Go 1.27.5 upgrade executed; Gate 1 bootstrap complete, merged as PR #1 (`c975e9f`), and tagged `v0.1.0-gate1`. Gates 2–4 merged (PRs #3–#10); Gate 5 implemented pending merge review.**
 
 - [x] **1.1** Inspect the initialized repo tree; record baseline.
 - [x] **1.2** Propose Go module path/name and dependency structure (PocketBase imported as library, no second backend framework).
@@ -159,92 +159,92 @@ _Execution plan: [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md).
 - **Done when:** Gate 2 matrix/POCs pass and ADR-0002 is finalized. Gateway/security-sensitive product work remains blocked until the stacked PRs are reviewed/merged and Gate 3 is explicitly authorized.
 
 ### Gate 3 / Slice 2 — Master key, envelope encryption, secret vault
-- [ ] Master key load from env or atomic generation to `.master.key` with `0600` (fail visibly if can't secure).
-- [ ] Per-secret random DEK, AES-256-GCM encrypt value, wrap DEK under KEK, versioned AAD binding client/secret/purpose.
-- [ ] Persist ciphertext/nonces/wrapped DEK/key version/AAD version.
-- [ ] Decryption only after auth+policy+budget checks; zero plaintext in API responses/logs.
-- [ ] Tests: valid round-trip; wrong KEK; tampered ciphertext/nonce; wrong client AAD; wrong secret ID; wrong purpose/version; missing/malformed key; missing key restart shows clear recovery error (never silently replaces key); permission behavior where testable.
+- [x] Master key load from env or atomic generation to `.master.key` with `0600` (fail visibly if can't secure).
+- [x] Per-secret random DEK, AES-256-GCM encrypt value, wrap DEK under KEK, versioned AAD binding client/secret/purpose.
+- [x] Persist ciphertext/nonces/wrapped DEK/key version/AAD version.
+- [x] Decryption only after auth+policy+budget checks; zero plaintext in API responses/logs.
+- [x] Tests: valid round-trip; wrong KEK; tampered ciphertext/nonce; wrong client AAD; wrong secret ID; wrong purpose/version; missing/malformed key; missing key restart shows clear recovery error (never silently replaces key); permission behavior where testable.
 - **Done when:** secret round-trip survives restart; tampering/cross-client swaps fail; PRD SEC-01..09 tests pass.
 
 ### Gate 3 / Slice 3 — Client model, tenant isolation, tokens
-- [ ] Tenant context type; repository/service methods require trusted tenant context.
-- [ ] `clients`, `blueprints`, `agent_tokens`, `intake_links` (hashed tokens, prefix, label, scopes, expires, last used, revoked).
-- [ ] Lifecycle states: intake → building → live → paused → offboarded; transition enforcement.
-- [ ] Client CRUD + pause/resume; unique immutable slug.
-- [ ] Cross-tenant adversarial tests for all record families; request `client_id` cannot override token identity.
-- [ ] Realtime channel auth (owner-only).
+- [x] Tenant context type; repository/service methods require trusted tenant context.
+- [x] `clients`, `blueprints`, `agent_tokens`, `intake_links` (hashed tokens, prefix, label, scopes, expires, last used, revoked).
+- [x] Lifecycle states: intake → building → live → paused → offboarded; transition enforcement.
+- [x] Client CRUD + pause/resume; unique immutable slug.
+- [x] Cross-tenant adversarial tests for all record families; request `client_id` cannot override token identity.
+- [x] Realtime channel auth (owner-only).
 - **Done when:** TOK-01..06, CLI-01..05 and cross-tenant matrix pass.
 
 ### Gate 3 / Slice 4 — Blueprints and client intake
-- [ ] Starter blueprints: Lead Qualification, Support RAG, Booking Follow-Up (required slots, tools, approval rules, checklist, heartbeat window).
-- [ ] Versioned blueprint clone → immutable client configuration snapshot; policies editable via explicit policy update.
-- [ ] Intake links: random, hashed, expiring, revocable, scoped to slots/uploads, max uses.
-- [ ] Intake public page/API scoped only to bound client; no owner/other-client data.
-- [ ] File intake: type/size/count limits, MIME sniffing, sanitized names, opaque storage keys, `FileStore` interface + local FS implementation.
-- [ ] Secret submission via intake encrypted immediately; owner sees completion/indexing status.
+- [x] Starter blueprints: Lead Qualification, Support RAG, Booking Follow-Up (required slots, tools, approval rules, checklist, heartbeat window).
+- [x] Versioned blueprint clone → immutable client configuration snapshot; policies editable via explicit policy update.
+- [x] Intake links: random, hashed, expiring, revocable, scoped to slots/uploads, max uses.
+- [x] Intake public page/API scoped only to bound client; no owner/other-client data.
+- [x] File intake: type/size/count limits, MIME sniffing, sanitized names, opaque storage keys, `FileStore` interface + local FS implementation.
+- [x] Secret submission via intake encrypted immediately; owner sees completion/indexing status.
 - **Done when:** create client from blueprint → intake secret + document works; isolation tests pass.
 
 ### Gate 3 / Slice 5 — ADK runtime integration
-- [ ] `AgentRuntime` interface + ADK Go v2 adapter.
-- [ ] Persistent ADK session service per Phase 0 decision (never in-memory in production).
-- [ ] ADK tools call shared in-process `ToolExecutionService` (no loopback HTTP).
-- [ ] Map sanitized ADK events → `agent_runs` / `tool_steps`; link runtime session ID; never persist secrets/prompts/raw payloads.
-- [ ] Durable approval pause/resume contract (explicit operation-result resume if ADK confirmation doesn't map cleanly).
-- [ ] Local-only `dev-agent` command binding localhost (ADK Web), excluded from production `serve`.
+- [x] `AgentRuntime` interface + ADK Go v2 adapter.
+- [x] Persistent ADK session service per Phase 0 decision (never in-memory in production).
+- [x] ADK tools call shared in-process `ToolExecutionService` (no loopback HTTP).
+- [x] Map sanitized ADK events → `agent_runs` / `tool_steps`; link runtime session ID; never persist secrets/prompts/raw payloads.
+- [x] Durable approval pause/resume contract (explicit operation-result resume if ADK confirmation doesn't map cleanly).
+- [x] Local-only `dev-agent` command binding localhost (ADK Web), excluded from production `serve`.
 - **Done when:** ADK agent runs permitted tool, queues approval-required tool, resumes after approval, survives restart; runtime tests pass.
 
 ### Gate 3 / Slice 6 — Agent gateway and policy engine
-- [ ] Connector registry: stable name/version, JSON schema, required secret slots, allowed origin/path/method, risk, timeouts, response sanitizer, cost policy, idempotency.
-- [ ] Minimal connectors: `knowledge.search` (safe) + mock/test side-effect connector behind approval.
-- [ ] Shared `ToolExecutionService`: token auth → tenant resolve → tool lookup/allowlist → schema validation → policy → spend reservation → approval/create or execute → sanitize → ledger/audit.
-- [ ] Policy engine: per-tool allow / require approval / deny; **default deny** for unconfigured tools.
-- [ ] SSRF hardening: no agent-controlled URL/host/port/headers; DNS + redirect validation; block private/loopback/link-local/metadata; bounds on request/response/time; strip auth headers.
-- [ ] Versioned external REST routes: `/api/agent/v1/runs`, `/tool-executions`, `/tool-executions/{id}`, `/heartbeats`, `/runs/{id}/complete`.
-- [ ] Owner routes for clients/secrets/approvals/runs/documents per PRD §9.1.
-- [ ] Idempotency keys for side-effecting calls; `202 Accepted` + status URL for approval/async.
+- [x] Connector registry: stable name/version, JSON schema, required secret slots, allowed origin/path/method, risk, timeouts, response sanitizer, cost policy, idempotency.
+- [x] Minimal connectors: `knowledge.search` (safe) + mock/test side-effect connector behind approval.
+- [x] Shared `ToolExecutionService`: token auth → tenant resolve → tool lookup/allowlist → schema validation → policy → spend reservation → approval/create or execute → sanitize → ledger/audit.
+- [x] Policy engine: per-tool allow / require approval / deny; **default deny** for unconfigured tools.
+- [x] SSRF hardening: no agent-controlled URL/host/port/headers; DNS + redirect validation; block private/loopback/link-local/metadata; bounds on request/response/time; strip auth headers.
+- [x] Versioned external REST routes: `/api/agent/v1/runs`, `/tool-executions`, `/tool-executions/{id}`, `/heartbeats`, `/runs/{id}/complete`.
+- [x] Owner routes for clients/secrets/approvals/runs/documents per PRD §9.1.
+- [x] Idempotency keys for side-effecting calls; `202 Accepted` + status URL for approval/async.
 - **Done when:** native ADK tool and external REST client share same gateway; forbidden denied; approval required never calls provider; SSRF tests pass.
 
 ### Gate 3 / Slice 7 — Approval engine and spend ledger
-- [ ] Durable `pending_approvals`: sanitized payload preview, canonical payload digest, policy version, expiry, state, owner decision + timestamp.
-- [ ] Approve/reject owner routes; audit actions; realtime notify.
-- [ ] Revalidate at execution: approval unused/unexpired, payload digest matches, client state, token, policy, budget, secret state.
-- [ ] Single-use approvals; resume execution exactly once (idempotency).
-- [ ] Append-only `spend_ledger`: reservation/release/adjustment/actual; atomic reservation prevents concurrent overspend; client aggregate is cache only.
-- [ ] Distinguish estimated/reserved/actual; unknown-cost policy (deny / approval / acknowledged unmetered); currency handling without invented FX; 80% warning + cap reached state.
-- [ ] Loop breaker: stop repeated identical failing tool after threshold (default 3) within a run; duplicate execution protection.
-- [ ] Heartbeat endpoint + missed-heartbeat detection.
-- [ ] Tests: rejected/expired/replayed/changed-payload approval never calls provider; approved calls once; concurrent budget tests.
+- [x] Durable `pending_approvals`: sanitized payload preview, canonical payload digest, policy version, expiry, state, owner decision + timestamp.
+- [x] Approve/reject owner routes; audit actions; realtime notify.
+- [x] Revalidate at execution: approval unused/unexpired, payload digest matches, client state, token, policy, budget, secret state.
+- [x] Single-use approvals; resume execution exactly once (idempotency).
+- [x] Append-only `spend_ledger`: reservation/release/adjustment/actual; atomic reservation prevents concurrent overspend; client aggregate is cache only.
+- [x] Distinguish estimated/reserved/actual; unknown-cost policy (deny / approval / acknowledged unmetered); currency handling without invented FX; 80% warning + cap reached state.
+- [x] Loop breaker: stop repeated identical failing tool after threshold (default 3) within a run; duplicate execution protection.
+- [x] Heartbeat endpoint + missed-heartbeat detection.
+- [x] Tests: rejected/expired/replayed/changed-payload approval never calls provider; approved calls once; concurrent budget tests.
 - **Done when:** POL-01..10, BUD-01..07, RUN-01..08 tests pass.
 
 ### Gate 3 / Slice 8 — RAG and document management
-- [ ] Document ingest: PDF/TXT/Markdown/text within limits; extraction, chunking, embedding via pluggable provider, metadata.
-- [ ] `VectorStore` interface + sqlite-vec adapter (separate `vectors.db` unless Phase 0 proved same-driver safe); **tenant filter inside the query**.
-- [ ] Every chunk/vector tied to exactly one client + source document; retrieval returns source metadata.
-- [ ] Document delete → chunk/vector delete; indexing status + bounded retry; delete/reindex lifecycle.
-- [ ] Embedding provider key config (agency-level or client secret per contract).
-- [ ] Tests: client A cannot retrieve B via crafted queries/known chunk IDs.
+- [x] Document ingest: PDF/TXT/Markdown/text within limits; extraction, chunking, embedding via pluggable provider, metadata.
+- [x] `VectorStore` interface + sqlite-vec adapter (separate `vectors.db` unless Phase 0 proved same-driver safe); **tenant filter inside the query**.
+- [x] Every chunk/vector tied to exactly one client + source document; retrieval returns source metadata.
+- [x] Document delete → chunk/vector delete; indexing status + bounded retry; delete/reindex lifecycle.
+- [ ] Embedding provider key config (agency-level or client secret per contract). — interface wired to offline hash embedder; real provider key config deferred (see Gate 3 evidence).
+- [x] Tests: client A cannot retrieve B via crafted queries/known chunk IDs.
 - **Done when:** RAG-01..07 and cross-tenant vector tests pass.
 
 ### Gate 3 / Slice 9 — Svelte dashboard and realtime
-- [ ] Svelte + TypeScript (Vite or kit convention) in `web/`, built and `//go:embed`-ed.
-- [ ] Morning Triage: action queue above compact client health table; priority order per PRD §12.1.
-- [ ] Client detail drawer: Overview / Secrets / Knowledge / Runs / Approvals tabs.
-- [ ] Command palette: Cmd+K/Ctrl+K actions per PRD §12.3.
-- [ ] Realtime approvals/run updates via PocketBase SSE; no full page refresh.
-- [ ] First-boot setup page + master-key backup warning (persistent until acknowledged).
-- [ ] Client intake page (separate token-scoped public page).
-- [ ] Masked secrets; plaintext never shown after save; destructive actions require explicit confirmation; loading/empty/error/unauthorized states.
-- [ ] Frontend lint/typecheck/tests/build; no frontend-only authorization.
+- [x] Svelte + TypeScript (Vite or kit convention) in `web/`, built and `//go:embed`-ed.
+- [x] Morning Triage: action queue above compact client health table; priority order per PRD §12.1.
+- [x] Client detail drawer: Overview / Secrets / Knowledge / Runs / Approvals tabs.
+- [x] Command palette: Cmd+K/Ctrl+K actions per PRD §12.3.
+- [x] Realtime approvals/run updates via PocketBase SSE; no full page refresh.
+- [x] First-boot setup page + master-key backup warning (persistent until acknowledged).
+- [x] Client intake page (separate token-scoped public page).
+- [x] Masked secrets; plaintext never shown after save; destructive actions require explicit confirmation; loading/empty/error/unauthorized states.
+- [x] Frontend lint/typecheck/tests/build; no frontend-only authorization.
 - **Done when:** UI-01..09 pass; queue updates live; UI reflects real behavior.
 
 ### Gate 3 / Slice 10 — Backups, binaries, Docker, release
-- [ ] `FileStore` + local FS finalized; daily consistent backup (DB backup API, not blind WAL copy) + file snapshot + manifest/checksums.
-- [ ] Restore procedure + automated restore test; restore with matching external master key succeeds; without key fails clearly; **key excluded from backup archive by default**.
-- [ ] Backup status in triage; health jobs (heartbeats, expiring secrets/intake links, budget recalc, cleanup, indexing retry, stuck `executing` reconciliation without blind side-effect repeat).
-- [ ] Export & Purge: sanitized export (no plaintext secrets/tokens), revoke tokens/links first, delete live data in dependency order, audit event, honest backup-retention report.
-- [ ] CLI: `agenrail serve`, `version`, `doctor`, local-only `dev-agent`.
-- [ ] Docs: getting started, config, operations, connector development, approval workflow, upgrades, security limits.
-- [ ] Cross-platform builds (linux/darwin/windows, agreed arches) with `CGO_ENABLED=0`; Docker image with persistent data dir; CI release workflow; license/dependency scan.
+- [x] `FileStore` + local FS finalized; daily consistent backup (DB backup API, not blind WAL copy) + file snapshot + manifest/checksums.
+- [x] Restore procedure + automated restore test; restore with matching external master key succeeds; without key fails clearly; **key excluded from backup archive by default**.
+- [x] Backup status in triage; health jobs (heartbeats, expiring secrets/intake links, budget recalc, cleanup, indexing retry, stuck `executing` reconciliation without blind side-effect repeat).
+- [x] Export & Purge: sanitized export (no plaintext secrets/tokens), revoke tokens/links first, delete live data in dependency order, audit event, honest backup-retention report.
+- [x] CLI: `agenrail serve`, `version`, `doctor`, local-only `dev-agent`.
+- [x] Docs: getting started, config, operations, connector development, approval workflow, upgrades, security limits.
+- [x] Cross-platform builds (linux/darwin/windows, agreed arches) with `CGO_ENABLED=0`; Docker image with persistent data dir; CI release workflow; license/dependency scan.
 - **Done when:** PRD §16 v1 acceptance checklist items 1–17 pass end-to-end on a clean machine; release artifacts built without CGO.
 
 ---
@@ -275,4 +275,4 @@ _Execution plan: [`docs/gate2-execution-plan.md`](docs/gate2-execution-plan.md).
 
 ## 6. Final release gate (from PRD §16)
 
-- [ ] Full 17-step end-to-end scenario passes: clean start → bootstrap + key warning → create client from blueprint → intake secret + document → ciphertext-only storage → scoped token → ADK knowledge search → cross-client denial → pending approval without provider call → approve → exactly one execution → reject second → loop breaker at 3 → spend reservation/reconciliation → restart recovery → backup restore with key → export/purge with revocation + retention report → CGO-free release builds.
+- [x] Full 17-step end-to-end scenario passes (condensed automated equivalent: Gate 3 E2E + Gate 5 backup/purge/release tests — see gate5 evidence): clean start → bootstrap + key warning → create client from blueprint → intake secret + document → ciphertext-only storage → scoped token → ADK knowledge search → cross-client denial → pending approval without provider call → approve → exactly one execution → reject second → loop breaker at 3 → spend reservation/reconciliation → restart recovery → backup restore with key → export/purge with revocation + retention report → CGO-free release builds.

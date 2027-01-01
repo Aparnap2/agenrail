@@ -1,0 +1,56 @@
+$ svelte-check --tsconfig ./tsconfig.json
+Loading svelte-check in workspace: /home/aparna/Desktop/agenrail/web
+Getting Svelte diagnostics...
+
+/home/aparna/Desktop/agenrail/web/src/lib/CommandPalette.svelte:34:3
+Warn: Elements with the 'dialog' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus (svelte)
+<div class="palette-overlay" role="presentation" onclick={onClose}>
+  <div
+    class="palette"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Command palette"
+    onclick={(e) => e.stopPropagation()}
+    onkeydown={onKeydown}
+  >
+    <input
+      type="text"
+      placeholder="Type a command or client name…"
+      aria-label="Command search"
+      bind:value={query}
+      oninput={() => (activeIndex = 0)}
+      autofocus
+    />
+    <div role="listbox" aria-label="Commands">
+      {#each filtered as cmd, i}
+        <button
+          type="button"
+          class="palette-item {i === activeIndex ? 'active' : ''}"
+          role="option"
+          aria-selected={i === activeIndex}
+          id="palette-item-{cmd.id}"
+          onclick={() => { onRun(cmd); onClose(); }}
+          onmouseenter={() => (activeIndex = i)}
+          style="width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit"
+        >
+          <span>{cmd.label}</span>
+          <span class="hint">{cmd.hint}</span>
+        </button>
+      {/each}
+      {#if filtered.length === 0}
+        <div class="empty" style="border:0">No matching commands.</div>
+      {/if}
+    </div>
+  </div>
+</div>
+
+/home/aparna/Desktop/agenrail/web/src/lib/CommandPalette.svelte:48:7
+Warn: Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus (svelte)
+      oninput={() => (activeIndex = 0)}
+      autofocus
+    />
+
+====================================
+svelte-check found 0 errors and 2 warnings in 1 file

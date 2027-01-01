@@ -150,18 +150,21 @@ func New(cfg config.Config, logger *slog.Logger) (*App, error) {
 		gatewaySvc:    gatewaySvc,
 		agentRuntime:  agentRuntime,
 		ownerToken:    ownerToken,
-		gatewayHandler: httpapi.BindGateway(httpapi.GatewayDeps{
-			OwnerToken:    ownerToken,
-			Gateway:       gatewaySvc,
-			Clients:       clientsStore,
-			Vault:         vaultStore,
-			Knowledge:     knowledgeSvc,
-			Sessions:      sessionsStore,
-			AgentRuntime:  agentRuntime,
-			ModelProvider: agent.DefaultModel,
-			MasterKeyInfo: string(vaultStore.KeySource()),
-		}),
 	}
+
+	a.gatewayHandler = httpapi.BindGateway(httpapi.GatewayDeps{
+		OwnerToken:    ownerToken,
+		Gateway:       gatewaySvc,
+		Clients:       clientsStore,
+		Vault:         vaultStore,
+		Knowledge:     knowledgeSvc,
+		Sessions:      sessionsStore,
+		AgentRuntime:  agentRuntime,
+		ModelProvider: agent.DefaultModel,
+		MasterKeyInfo: string(vaultStore.KeySource()),
+		ExportClient:  a.ExportClient,
+		PurgeClient:   a.PurgeClient,
+	})
 
 	// Bind our own route set and explicitly disable PocketBase's installer hook.
 	pb.OnServe().BindFunc(func(se *core.ServeEvent) error {
@@ -298,6 +301,7 @@ func (a *App) Run(ctx context.Context) error {
 	go func() {
 		serveErr <- server.Serve(listener)
 	}()
+	go a.startMaintenance(ctx)
 
 	a.logger.Info("Agenrail server started",
 		"listen_addr", listener.Addr().String(),
