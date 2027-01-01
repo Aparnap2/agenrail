@@ -122,6 +122,7 @@ func (s *Service) ExecuteTool(ctx context.Context, tc TenantContext, req Request
 		IdempotencyKey: idempotencyKey,
 		RunID:          runID,
 		UserID:         tc.UserID,
+		TokenID:        tc.TokenID,
 		ToolName:       def.Name,
 		ToolVersion:    def.Version,
 		ConnectorID:    def.ConnectorID,
@@ -684,6 +685,36 @@ func (s *Service) revalidateStep(ctx context.Context, rec stepRecord) error {
 	now := s.nowTime()
 	if rec.ExpiresAt != nil && now.After(*rec.ExpiresAt) {
 		return fmt.Errorf("%w: step approval expired", ErrApprovalExpired)
+	}
+	// Originating-token state (revocation/expiry) when the verifier can
+	// revalidate by ID. Static fixture verifiers skip this check.
+	if rec.TokenID != "" {
+		if verifier, ok := s.tokens.(tokenIDVerifier); ok {
+			tctx, err := verifier.VerifyTokenID(ctx, rec.TokenID)
+			if err != nil {
+				return fmt.Errorf("%w: originating token no longer valid", ErrRevalidationFailed)
+			}
+			if tctx.TenantID != rec.TenantID {
+				return fmt.Errorf("%w: originating token tenant changed", ErrRevalidationFailed)
+			}
+		}
+	}
+	// Approval-record binding: the approval row's digest must still equal
+	// the step digest (tampering with either record is a digest mismatch).
+	if rec.ApprovalID != "" {
+		var appr approvalRecord
+		if err := s.db.WithContext(ctx).Where("id = ?", rec.ApprovalID).First(&appr).Error; err == nil {
+			if appr.Digest != rec.Digest {
+				return ErrDigestMismatch
+			}
+		}
+	}
+	// Run binding: the run row must still belong to the step's tenant.
+	var run runRecord
+	if err := s.db.WithContext(ctx).Where("id = ?", rec.RunID).First(&run).Error; err == nil {
+		if run.TenantID != rec.TenantID {
+			return fmt.Errorf("%w: run tenant changed", ErrRevalidationFailed)
+		}
 	}
 	def, err := s.registry.Get(ctx, rec.ToolName)
 	if err != nil {

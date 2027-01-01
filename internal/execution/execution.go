@@ -61,6 +61,9 @@ var (
 	ErrUncertainRequiresReconcile = errors.New("execution: step is uncertain and requires reconciliation")
 	ErrSecretMaterial             = errors.New("execution: secret material detected in request")
 	ErrInvalidArgs                = errors.New("execution: invalid tool arguments")
+	ErrTokenExpired               = errors.New("execution: token expired")
+	ErrTokenRevoked               = errors.New("execution: token revoked")
+	ErrTokenScope                 = errors.New("execution: token scope insufficient")
 )
 
 // TenantContext is server-derived identity. It is built only by a token
@@ -108,6 +111,7 @@ type Step struct {
 	ID             string
 	RunID          string
 	TenantID       string
+	TokenID        string
 	ToolName       string
 	ToolVersion    string
 	ConnectorID    string

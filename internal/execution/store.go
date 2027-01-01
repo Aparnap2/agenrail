@@ -202,6 +202,7 @@ type stepRecord struct {
 	IdempotencyKey string `gorm:"not null;uniqueIndex:idx_tenant_idem,priority:2"`
 	RunID          string `gorm:"not null;index"`
 	UserID         string
+	TokenID        string `gorm:"index"`
 	ToolName       string `gorm:"not null"`
 	ToolVersion    string `gorm:"not null"`
 	ConnectorID    string `gorm:"not null"`
@@ -256,6 +257,7 @@ func toStep(rec stepRecord) Step {
 		ID:             rec.ID,
 		RunID:          rec.RunID,
 		TenantID:       rec.TenantID,
+		TokenID:        rec.TokenID,
 		ToolName:       rec.ToolName,
 		ToolVersion:    rec.ToolVersion,
 		ConnectorID:    rec.ConnectorID,

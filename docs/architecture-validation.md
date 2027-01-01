@@ -1,7 +1,7 @@
 # Architecture validation — Phase 0
 
 _Date: 2026-12-31_  
-_Status: Evidence-level review completed; amendments folded into ADRs/plan; repository split and Go upgrade executed. **Gate 1 bootstrap is complete, merged as PR #1, and tagged `v0.1.0-gate1` (`c975e9f`).** G2-1 is implemented on `feat/gate2a-sqlite-vector-matrix`, G2-2 on `feat/gate2b-adk-session-recovery`, and G2-3 (POC 3) on `feat/gate2c-poc3-execution-approvals` (all pending merge); its isolated test-task plan is [gate2-execution-plan.md](gate2-execution-plan.md). Gate 3 remains blocked by Gate 2._
+_Status: Evidence-level review completed; amendments folded into ADRs/plan; repository split and Go upgrade executed. **Gate 1 bootstrap is complete, merged as PR #1, and tagged `v0.1.0-gate1` (`c975e9f`).** G2-1 through G2-4 (incl. POC 3) are implemented on stacked branches `feat/gate2a-sqlite-vector-matrix` → `feat/gate2b-adk-session-recovery` → `feat/gate2c-poc3-execution-approvals` → `feat/gate2d-tenant-security-proof` (all pending merge); its isolated test-task plan is [gate2-execution-plan.md](gate2-execution-plan.md). Gate 3 remains blocked by the G2-5 exit review._
 
 This document records what was actually verified in Phase 0 against pinned module source and executable spikes, plus the corrections required by the evidence-level review. Spike source, module files, commands, outputs, and environment are preserved under [`phase0-evidence/`](phase0-evidence/README.md).
 
@@ -212,7 +212,7 @@ The `ncruces` compatibility result is unusually version-sensitive; do not upgrad
 ## 7. Revised implementation gates
 
 - **Gate 1 — Application bootstrap (complete, merged as PR #1, tagged `v0.1.0-gate1`):** Go module + pins, PocketBase embed with default SQLite driver, health/version endpoints, initial migration, embedded Svelte placeholder, no PocketBase installer/admin UI, CI (vet/test/race/cross-build and frontend checks). No real secret handling or provider execution.
-- **Gate 2 — Architecture-critical integration (G2-1 on `feat/gate2a-sqlite-vector-matrix`, G2-2 on `feat/gate2b-adk-session-recovery`, and G2-3/POC 3 on `feat/gate2c-poc3-execution-approvals`, all pending merge; full matrix in §5, remaining POC 1/2 checks, tenant propagation hardening, G2-4 adversarial proof and G2-5 exit review remain pending).**
+- **Gate 2 — Architecture-critical integration (G2-1–G2-4 implemented on stacked branches, pending merge — see [gate2-evidence/README.md](gate2-evidence/README.md); G2-5 exit review remains before any Gate 3 authorization).**
 - **Gate 3 — Security-sensitive product implementation (after Gate 2):** secret vault/envelope encryption integration, client tokens/tenant isolation, connector registry, gateway/policy, approvals, spend reservation/reconciliation, real providers. Isolated encryption primitives and unit tests may be developed independently but must not integrate real credentials/provider execution before Gate 2.
 
 ## 8. Open decisions after review
