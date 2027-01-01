@@ -69,15 +69,15 @@ gate1)
 	require_absent "gorm.io/gorm"
 	;;
 gate2)
-	# Gate 2 tasks add dependencies progressively. The G2-1 same-DB
-	# ncruces/sqlite-vec path is enabled, so both required exact pins are
-	# enforced. Later tasks (G2-2 ADK/glebarez/gorm) may add more; every
+	# Gate 2 tasks add dependencies progressively. G2-1 enabled the same-DB
+	# ncruces/sqlite-vec path and G2-2 enabled ADK sessions, so all five
+	# exact pins below are required. Later tasks may add more; every
 	# approved module that is present must resolve to its exact pin.
 	require_version "github.com/ncruces/go-sqlite3" "v0.19.0"
 	require_version "github.com/asg017/sqlite-vec-go-bindings" "v0.1.7-alpha.2"
-	require_exact_if_present "google.golang.org/adk/v2" "v2.11.0"
-	require_exact_if_present "github.com/glebarez/sqlite" "v1.11.0"
-	require_exact_if_present "gorm.io/gorm" "v1.31.2"
+	require_version "google.golang.org/adk/v2" "v2.11.0"
+	require_version "github.com/glebarez/sqlite" "v1.11.0"
+	require_version "gorm.io/gorm" "v1.31.2"
 	;;
 *)
 	echo "usage: $0 [gate1|gate2]" >&2
